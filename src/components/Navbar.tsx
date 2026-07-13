@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
-import { motion, LayoutGroup } from "framer-motion";
+import { motion, LayoutGroup, AnimatePresence } from "framer-motion";
 import { Menu, X, Globe, Sun, Moon, Eye, Contrast } from "lucide-react";
 import { TranslationSchema } from "../data/translations";
 import ArchiveScroll from "./navigation/archive/ArchiveScroll";
@@ -22,6 +22,9 @@ export default function Navbar({
 }: NavbarProps) {
 
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [mobileHindiOpen, setMobileHindiOpen] = useState(false);
+  const [mobileWritingOpen, setMobileWritingOpen] = useState(false);
+const [mobileVimalOpen, setMobileVimalOpen] = useState(false);
 
 // Tracks which desktop nav item is currently hovered
 const [hoveredItem, setHoveredItem] = useState<string | null>(null);
@@ -308,36 +311,56 @@ onMouseLeave={() => {
         <div className="absolute top-[65px] left-0 right-0 bg-brand-bg border-b border-brand-gold/20 p-6 flex flex-col space-y-5 md:hidden shadow-2xl transition-all">
           <ul className="flex flex-col space-y-4">
             {navItems.map((item) => (
-              <li key={item.path} className="border-b border-brand-gold/5 pb-2">
-                <button
-                  onClick={() => handleNavClick(item.path)}
-                  className={`w-full text-left font-sans text-sm tracking-wider uppercase font-medium ${
-                    location.pathname === item.path
-                      ? "text-brand-gold"
-                      : "text-brand-text-secondary hover:text-brand-text"
-                  }`}
-                >
-                  <div className="flex items-center gap-1">
+  <li key={item.path} className="border-b border-brand-gold/5 pb-2">
+    {item.path === "/hindi" ? (
+      <>
+        <button
+          onClick={() => setMobileHindiOpen((prev) => !prev)}
+          className="w-full flex items-center justify-between text-left font-sans text-sm tracking-wider uppercase font-medium text-brand-text-secondary hover:text-brand-text transition-colors"
+        >
+          <span>{item.label}</span>
 
-  <span>{item.label}</span>
+          <motion.span
+            animate={{ rotate: mobileHindiOpen ? 180 : 0 }}
+            transition={{ duration: 0.25 }}
+            className="text-brand-gold"
+          >
+            ▼
+          </motion.span>
+        </button>
 
-  {item.path === "hindi" && (
-    <motion.span
+        {mobileHindiOpen && (
+          <div className="mt-3 ml-4 space-y-2">
+            <button
+              onClick={() => handleNavClick("/hindi")}
+              className="block text-sm text-brand-text-secondary hover:text-brand-gold"
+            >
+              My Writings
+            </button>
 
-      transition={{
-  type: "spring",
-  stiffness: 250,
-  damping: 20,
-}}
-      className="text-[9px]"
-    >
-    </motion.span>
-  )}
-
-</div>
-                </button>
-              </li>
-            ))}
+            <button
+              onClick={() => handleNavClick("/hindi/vimal")}
+              className="block text-sm text-brand-text-secondary hover:text-brand-gold"
+            >
+              Vimal Legacy
+            </button>
+          </div>
+        )}
+      </>
+    ) : (
+      <button
+        onClick={() => handleNavClick(item.path)}
+        className={`w-full text-left font-sans text-sm tracking-wider uppercase font-medium ${
+          location.pathname === item.path
+            ? "text-brand-gold"
+            : "text-brand-text-secondary hover:text-brand-text"
+        }`}
+      >
+        {item.label}
+      </button>
+    )}
+  </li>
+))}
           </ul>
 
           {/* Mobile Theme Selector */}
