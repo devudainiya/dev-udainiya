@@ -1,0 +1,107 @@
+import { useNavigate } from "react-router-dom";
+import { TranslationSchema } from "../data/translations";
+import { motion } from "framer-motion";
+
+interface HomeProps {
+  t: TranslationSchema;
+}
+
+export default function Home({ t }: HomeProps) {
+    const navigate = useNavigate();
+  return (
+    <div className="relative flex flex-col items-center justify-center min-h-[70vh] px-4 text-center overflow-hidden">
+
+      {/* Premium Background */}
+      <div className="absolute inset-0 -z-10">
+
+        {/* Paper Texture */}
+        <div
+          className="absolute inset-0 opacity-[0.03]"
+          style={{
+            backgroundImage:
+              "radial-gradient(rgba(176,138,46,.12) .5px, transparent .5px)",
+            backgroundSize: "26px 26px",
+          }}
+        />
+
+        {/* Animated Glow */}
+        <div
+          className="absolute top-24 left-1/2 -translate-x-1/2
+          w-[700px]
+          h-[700px]
+          rounded-full
+          animate-goldGlow
+          bg-brand-gold/10
+          blur-[120px]"
+        />
+
+        {/* Corner Decorations */}
+        <div className="absolute left-8 top-8 w-14 h-14 border-l border-t border-brand-gold/20"></div>
+        <div className="absolute right-8 top-8 w-14 h-14 border-r border-t border-brand-gold/20"></div>
+        <div className="absolute left-8 bottom-8 w-14 h-14 border-l border-b border-brand-gold/20"></div>
+        <div className="absolute right-8 bottom-8 w-14 h-14 border-r border-b border-brand-gold/20"></div>
+
+      </div>
+
+      <div className="relative max-w-2xl mx-auto space-y-8 z-10">
+
+        <motion.h1
+          initial={{ opacity: 0, y: 25 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8 }}
+          className="font-serif text-5xl md:text-7xl lg:text-8xl font-medium tracking-wide text-brand-gold drop-shadow-sm"
+        >
+          {t.homeTitle}
+        </motion.h1>
+
+        <motion.p
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.2, duration: 0.8 }}
+          className="font-mono text-xs md:text-sm tracking-widest text-brand-muted-gold uppercase"
+        >
+          {t.homeSubtitle}
+        </motion.p>
+
+        <motion.div
+          initial={{ width: 0 }}
+          animate={{ width: 80 }}
+          transition={{ delay: 0.3, duration: 1 }}
+          className="h-px bg-brand-gold/30 mx-auto"
+        />
+
+        <motion.p
+          initial={{ opacity: 0, y: 15 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.45, duration: 0.8 }}
+          className="font-sans text-lg md:text-xl text-brand-text-secondary leading-relaxed font-light italic"
+        >
+          "{t.homeBio}"
+        </motion.p>
+
+        <motion.div
+          initial={{ opacity: 0, y: 15 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.6, duration: 0.8 }}
+          className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-6"
+        >
+          <button
+            onClick={() => navigate("/articles")}
+            className="w-full sm:w-auto px-10 py-3.5 bg-brand-gold text-brand-bg font-sans font-semibold tracking-wider text-xs uppercase rounded transition-all duration-500 hover:scale-105 hover:shadow-xl shadow-brand-gold/20"
+          >
+            {t.btnReadWork}
+          </button>
+
+          <button
+            onClick={() => navigate("/about")}
+            className="w-full sm:w-auto px-10 py-3.5 border border-brand-gold/50 text-brand-gold rounded transition-all duration-500 hover:scale-105 hover:border-brand-text hover:text-brand-text"
+          >
+            {t.btnAboutMe}
+          </button>
+        </motion.div>
+
+      </div>
+
+    </div>
+  );
+}

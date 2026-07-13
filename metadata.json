@@ -1,0 +1,6 @@
+{
+  "name": "Dev Udainiya Website",
+  "description": "Bilingual personal author website for Dev Udainiya, featuring his novels, English essays, Hindi stories, and poems.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

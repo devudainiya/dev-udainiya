@@ -1,0 +1,111 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi&display=swap');
+@theme {
+  --font-serif: "Cinzel", serif;
+  --font-sans: "Inter", sans-serif;
+  --color-brand-bg: var(--theme-bg);
+  --color-brand-card: var(--theme-card);
+  --color-brand-gold: var(--theme-gold);
+  --color-brand-muted-gold: var(--theme-muted-gold);
+  --color-brand-text: var(--theme-text-primary);
+  --color-brand-text-secondary: var(--theme-text-secondary);
+  --color-brand-text-muted: var(--theme-text-muted);
+}
+
+/* Base Theme Configurations */
+:root {
+  /* Default: Dark Theme */
+  --theme-bg: #0d0b08;
+  --theme-card: #1a1612;
+  --theme-gold: #c9a84c;
+  --theme-muted-gold: #8a6e2f;
+  --theme-text-primary: #ffffff;
+  --theme-text-secondary: rgba(255, 255, 255, 0.8);
+  --theme-text-muted: rgba(255, 255, 255, 0.45);
+}
+
+html[data-theme="light"] {
+  --theme-bg: #f9f8f5;
+  --theme-card: #ffffff;
+  --theme-gold: #9e7d32;
+  --theme-muted-gold: #73591f;
+  --theme-text-primary: #1a1612;
+  --theme-text-secondary: rgba(26, 22, 18, 0.8);
+  --theme-text-muted: rgba(26, 22, 18, 0.5);
+}
+
+html[data-theme="eyeprotection"] {
+  --theme-bg: #f4ebd8;
+  --theme-card: #faf3e0;
+  --theme-gold: #8c6212;
+  --theme-muted-gold: #68480b;
+  --theme-text-primary: #3d2d1d;
+  --theme-text-secondary: rgba(61, 45, 29, 0.85);
+  --theme-text-muted: rgba(61, 45, 29, 0.5);
+}
+
+html[data-theme="bw"] {
+  --theme-bg: #0a0a0a;
+  --theme-card: #141414;
+  --theme-gold: #ffffff;
+  --theme-muted-gold: #8c8c8c;
+  --theme-text-primary: #ffffff;
+  --theme-text-secondary: rgba(255, 255, 255, 0.85);
+  --theme-text-muted: rgba(255, 255, 255, 0.5);
+}
+
+/* Custom scrollbar and base style updates for a premium author aesthetic */
+html {
+  scroll-behavior: smooth;
+  background-color: var(--theme-bg);
+  color: var(--theme-text-primary);
+  font-family: var(--font-sans);
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+body {
+  background-color: var(--theme-bg);
+  color: var(--theme-text-primary);
+  min-height: 100vh;
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--theme-bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--theme-card);
+  border: 1px solid var(--theme-bg);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--theme-gold);
+}
+@keyframes goldGlow {
+
+0%{
+transform:translateX(-50%) scale(1);
+opacity:.35;
+}
+
+50%{
+transform:translateX(-48%) scale(1.15);
+opacity:.55;
+}
+
+100%{
+transform:translateX(-50%) scale(1);
+opacity:.35;
+}
+
+}
+
+.animate-goldGlow{
+animation:goldGlow 18s ease-in-out infinite;
+}
