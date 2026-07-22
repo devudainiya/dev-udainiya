@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { motion, LayoutGroup, AnimatePresence } from "framer-motion";
-import { Menu, X, Globe, Sun, Moon, Eye, Contrast } from "lucide-react";
+import { Globe, Sun, Moon, Eye, Contrast } from "lucide-react";
 import { TranslationSchema } from "../data/translations";
 import ArchiveScroll from "./navigation/archive/ArchiveScroll";
 
@@ -11,6 +11,70 @@ interface NavbarProps {
   currentTheme: "dark" | "light" | "eyeprotection" | "bw";
   setTheme: (theme: "dark" | "light" | "eyeprotection" | "bw") => void;
   t: TranslationSchema;
+}
+
+/**
+ * The mobile menu trigger — a small wax-seal monogram instead of a stock
+ * hamburger/X. Opening the drawer plays as "breaking the seal on a
+ * letter": the D fades away as two fine lines draw themselves into a
+ * close-mark, and a faint inner ring turns. This is the first thing a
+ * mobile visitor's thumb touches, so it's the one control worth making
+ * unmistakably specific rather than a generic icon swap.
+ */
+function MobileSealToggle({ open, onToggle }: { open: boolean; onToggle: () => void }) {
+  return (
+    <button
+      onClick={onToggle}
+      aria-label={open ? "Close menu" : "Open menu"}
+      className="relative flex h-9 w-9 items-center justify-center rounded-full border border-brand-gold/50 text-brand-gold transition-colors duration-300 hover:border-brand-gold focus:outline-none cursor-pointer"
+    >
+      {/* Inner ring — turns slightly as the seal "opens". Purely
+          decorative, GPU-cheap (transform + opacity only). */}
+      <motion.span
+        animate={{ rotate: open ? 100 : 0, opacity: open ? 1 : 0.5 }}
+        transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+        className="pointer-events-none absolute inset-[3px] rounded-full border border-brand-gold/25"
+      />
+
+      <svg width="16" height="16" viewBox="0 0 16 16" className="relative">
+        <motion.text
+          x="8"
+          y="11.5"
+          textAnchor="middle"
+          fontSize="9"
+          fontFamily="serif"
+          fill="currentColor"
+          initial={false}
+          animate={{ opacity: open ? 0 : 1, scale: open ? 0.8 : 1 }}
+          transition={{ duration: 0.25, ease: "easeOut" }}
+          style={{ transformOrigin: "8px 8px" }}
+        >
+          D
+        </motion.text>
+
+        <motion.path
+          d="M3 3 L13 13"
+          stroke="currentColor"
+          strokeWidth="1.4"
+          strokeLinecap="round"
+          fill="none"
+          initial={false}
+          animate={open ? { pathLength: 1, opacity: 1 } : { pathLength: 0, opacity: 0 }}
+          transition={{ duration: 0.3, ease: "easeOut", delay: open ? 0.1 : 0 }}
+        />
+        <motion.path
+          d="M13 3 L3 13"
+          stroke="currentColor"
+          strokeWidth="1.4"
+          strokeLinecap="round"
+          fill="none"
+          initial={false}
+          animate={open ? { pathLength: 1, opacity: 1 } : { pathLength: 0, opacity: 0 }}
+          transition={{ duration: 0.3, ease: "easeOut", delay: open ? 0.16 : 0 }}
+        />
+      </svg>
+    </button>
+  );
 }
 
 export default function Navbar({
@@ -209,6 +273,7 @@ onMouseLeave={() => {
   <ArchiveScroll
   isOpen={showArchive}
   onClose={finishClose}
+  theme={currentTheme}
   onNavigate={handleNavClick}
   onMenuEnter={handleArchiveMenuEnter}
   onMenuLeave={handleArchiveMenuLeave}
@@ -292,26 +357,122 @@ onMouseLeave={() => {
             <span>{currentLanguage === "en" ? "HI" : "EN"}</span>
           </button>
 
-          {/* Hamburger Icon */}
-          <button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="text-brand-text-secondary hover:text-brand-text focus:outline-none cursor-pointer"
-          >
-            {mobileMenuOpen ? (
-              <X className="w-6 h-6 text-brand-gold" />
-            ) : (
-              <Menu className="w-6 h-6 text-brand-gold" />
-            )}
-          </button>
+          {/* Seal Toggle — see MobileSealToggle above for what this does
+              and why. Same setMobileMenuOpen state and toggle logic as
+              before; only the visual/button markup changed. */}
+          <MobileSealToggle
+            open={mobileMenuOpen}
+            onToggle={() => setMobileMenuOpen(!mobileMenuOpen)}
+          />
         </div>
       </div>
 
       {/* Mobile Drawer Overlay */}
-      {mobileMenuOpen && (
-        <div className="absolute top-[65px] left-0 right-0 bg-brand-bg border-b border-brand-gold/20 p-6 flex flex-col space-y-5 md:hidden shadow-2xl transition-all">
+      <AnimatePresence>
+  {mobileMenuOpen && (
+    <>
+      {/* Backdrop scrim — new. Gives the drawer a focal "reading room"
+          feel instead of floating over an unchanged page, and lets a tap
+          outside close it. Fixed + md:hidden, so it cannot affect desktop. */}
+      <motion.div
+        key="mobile-drawer-backdrop"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        exit={{ opacity: 0 }}
+        transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+        onClick={() => setMobileMenuOpen(false)}
+        className="fixed top-[65px] left-0 right-0 bottom-0 bg-black/45 md:hidden"
+      />
+    <motion.div
+      key="mobile-drawer-panel"
+      initial={{
+        opacity: 0,
+        y: -14,
+      }}
+      animate={{
+        opacity: 1,
+        y: 0,
+      }}
+      exit={{
+        opacity: 0,
+        y: -10,
+      }}
+      transition={{
+        duration: 0.45,
+        ease: [0.22, 1, 0.36, 1],
+      }}
+      style={{
+  backgroundImage: `
+    radial-gradient(circle at 25% 25%, rgba(176,138,46,0.025) 1px, transparent 1px),
+    radial-gradient(circle at 75% 75%, rgba(176,138,46,0.02) 1px, transparent 1px)
+  `,
+  backgroundSize: "34px 34px",
+}}
+      className="absolute top-[65px] origin-top
+max-h-[calc(100vh-65px)]
+overflow-y-auto left-0 right-0 bg-brand-bg border-b border-brand-gold/20 px-7 pt-8 pb-12 flex flex-col space-y-7 md:hidden shadow-2xl"
+    >
+      <div className="pb-6 border-b border-brand-gold/15">
+
+  <p
+    className="
+      text-center
+      text-[10px]
+      tracking-[0.42em]
+      uppercase
+      text-brand-muted-gold/70
+      mb-2
+    "
+  >
+    The Personal Archive
+  </p>
+
+  <h2
+    className="
+      font-serif
+      text-[1.6rem]
+      tracking-[0.08em]
+      text-brand-text
+      text-center
+    "
+  >
+    Dev Udainiya
+  </h2>
+
+  <div className="mx-auto mt-3 h-px w-10 bg-brand-gold/40" />
+
+  <p
+    className="
+      mt-3
+      text-center
+      text-[11px]
+      uppercase
+      tracking-[0.28em]
+      text-brand-muted-gold
+    "
+  >
+    Writer • Web Developer
+  </p>
+
+</div>
           <ul className="flex flex-col space-y-4">
-            {navItems.map((item) => (
-  <li key={item.path} className="border-b border-brand-gold/5 pb-2">
+            {navItems.map((item, index) => (
+  <motion.li
+  key={item.path}
+  initial={{
+    opacity: 0,
+    y: 8,
+  }}
+  animate={{
+    opacity: 1,
+    y: 0,
+  }}
+  transition={{
+    delay: index * 0.06,
+    duration: 0.28,
+  }}
+  className="border-b border-brand-gold/5 pb-2"
+>
     {item.path === "/hindi" ? (
       <>
         <button
@@ -329,23 +490,178 @@ onMouseLeave={() => {
           </motion.span>
         </button>
 
-        {mobileHindiOpen && (
-          <div className="mt-3 ml-4 space-y-2">
-            <button
-              onClick={() => handleNavClick("/hindi")}
-              className="block text-sm text-brand-text-secondary hover:text-brand-gold"
-            >
-              My Writings
-            </button>
+        <AnimatePresence initial={false}>
+  {mobileHindiOpen && (
+    <motion.div
+      initial={{
+        height: 0,
+        opacity: 0,
+        y: -8,
+      }}
+      animate={{
+        height: "auto",
+        opacity: 1,
+        y: 0,
+      }}
+      exit={{
+        height: 0,
+        opacity: 0,
+        y: -8,
+      }}
+      transition={{
+        duration: 0.38,
+        ease: [0.22, 1, 0.36, 1],
+      }}
+      className="
+        overflow-hidden
+        mt-4
+        rounded-md
+        border border-brand-gold/15
+        bg-brand-gold/[0.03]
+        px-4
+        py-4
+        space-y-4
+        shadow-[0_4px_18px_rgba(72,50,20,0.08)]
+      "
+    >
 
-            <button
-              onClick={() => handleNavClick("/hindi/vimal")}
-              className="block text-sm text-brand-text-secondary hover:text-brand-gold"
-            >
-              Vimal Legacy
-            </button>
-          </div>
-        )}
+
+    {/* My Writings */}
+    <div>
+      <button
+        onClick={() => setMobileWritingOpen((prev) => !prev)}
+        className="flex w-full items-center justify-between text-left text-sm uppercase tracking-wider text-brand-text-secondary hover:text-brand-gold transition-colors"
+      >
+        <span>My Writings</span>
+
+        <motion.span
+          animate={{ rotate: mobileWritingOpen ? 180 : 0 }}
+          transition={{ duration: 0.25 }}
+          className="text-brand-gold text-xs"
+        >
+          ▼
+        </motion.span>
+      </button>
+
+      <AnimatePresence initial={false}>
+  {mobileWritingOpen && (
+    <motion.div
+      initial={{
+        height: 0,
+        opacity: 0,
+      }}
+      animate={{
+        height: "auto",
+        opacity: 1,
+      }}
+      exit={{
+        height: 0,
+        opacity: 0,
+      }}
+      transition={{
+        duration: 0.28,
+        ease: [0.22, 1, 0.36, 1],
+      }}
+      className="overflow-hidden"
+    >
+      <div className="mt-3 ml-5 flex flex-col gap-3 border-l border-brand-gold/10 pl-4">
+
+        <motion.button
+          initial={{ x: -8, opacity: 0 }}
+          animate={{ x: 0, opacity: 1 }}
+          transition={{ delay: 0.05 }}
+          onClick={() => handleNavClick("/hindi/poetry")}
+          className="text-left text-sm text-brand-text-secondary hover:text-brand-gold transition-colors"
+        >
+          Poetry
+        </motion.button>
+
+        <motion.button
+          initial={{ x: -8, opacity: 0 }}
+          animate={{ x: 0, opacity: 1 }}
+          transition={{ delay: 0.12 }}
+          onClick={() => handleNavClick("/hindi/stories")}
+          className="text-left text-sm text-brand-text-secondary hover:text-brand-gold transition-colors"
+        >
+          Stories
+        </motion.button>
+
+      </div>
+    </motion.div>
+  )}
+</AnimatePresence>
+    </div>
+
+    {/* Vimal Legacy */}
+<div>
+  <button
+    onClick={() => setMobileVimalOpen((prev) => !prev)}
+    className="flex w-full items-center justify-between text-left text-sm uppercase tracking-wider text-brand-text-secondary hover:text-brand-gold transition-colors"
+  >
+    <span>Vimal Legacy</span>
+
+    <motion.span
+      animate={{ rotate: mobileVimalOpen ? 180 : 0 }}
+      transition={{ duration: 0.25 }}
+      className="text-brand-gold text-xs"
+    >
+      ▼
+    </motion.span>
+  </button>
+
+  <AnimatePresence initial={false}>
+  {mobileVimalOpen && (
+    <motion.div
+      initial={{
+        height: 0,
+        opacity: 0,
+      }}
+      animate={{
+        height: "auto",
+        opacity: 1,
+      }}
+      exit={{
+        height: 0,
+        opacity: 0,
+      }}
+      transition={{
+        duration: 0.28,
+        ease: [0.22, 1, 0.36, 1],
+      }}
+      className="overflow-hidden"
+    >
+    <div className="mt-3 ml-5 flex flex-col gap-3 border-l border-brand-gold/20 pl-4">
+
+      <motion.button
+  initial={{ x: -8, opacity: 0 }}
+  animate={{ x: 0, opacity: 1 }}
+  transition={{ delay: 0.05 }}
+  onClick={() => handleNavClick("/hindi/vimal")}
+  className="text-left text-sm text-brand-text-secondary hover:text-brand-gold transition-colors"
+>
+  Author Profile
+</motion.button>
+
+<motion.button
+  initial={{ x: -8, opacity: 0 }}
+  animate={{ x: 0, opacity: 1 }}
+  transition={{ delay: 0.12 }}
+  onClick={() => handleNavClick("/hindi/vimal/collection")}
+  className="text-left text-sm text-brand-text-secondary hover:text-brand-gold transition-colors"
+>
+  Collection
+</motion.button>
+
+    </div>
+    </motion.div>
+  )}
+  </AnimatePresence>
+</div>
+
+      </motion.div>
+  )}
+</AnimatePresence>
+
       </>
     ) : (
       <button
@@ -359,14 +675,14 @@ onMouseLeave={() => {
         {item.label}
       </button>
     )}
-  </li>
+  </motion.li>
 ))}
           </ul>
 
           {/* Mobile Theme Selector */}
           <div className="pt-4 border-t border-brand-gold/10 flex flex-col space-y-2">
             <span className="text-[10px] font-mono uppercase tracking-widest text-brand-muted-gold">
-              Select Theme / थीम चुनें
+              READING EXPERIENCE / पठन अनुभव
             </span>
             <div className="grid grid-cols-4 gap-2">
               <button
@@ -415,9 +731,10 @@ onMouseLeave={() => {
               </button>
             </div>
           </div>
-        </div>
-      )}
+            </motion.div>
+    </>
+  )}
+</AnimatePresence>
     </motion.nav>
   );
 }
-

@@ -4,9 +4,11 @@ import ArchivePaper from "./ArchivePaper";
 import { archiveSections } from "./archiveData";
 import ArchiveMenu from "./ArchiveMenu";
 import ArchiveSubMenu from "./ArchiveSubMenu";
+import { getArchivePalette, type ArchiveTheme } from "./archiveTheme";
 
 interface Props {
   isOpen: boolean;
+  theme: ArchiveTheme;
   onClose: () => void;
   onNavigate: (path: string) => void;
   onMenuEnter?: () => void;
@@ -15,11 +17,13 @@ interface Props {
 
 export default function ArchiveScroll({
   isOpen,
+  theme,
   onClose,
   onNavigate,
   onMenuEnter,
   onMenuLeave,
 }: Props) {
+  const palette = getArchivePalette(theme);
   const [activeSection, setActiveSection] = useState<string | null>(null);
   const [expanded, setExpanded] = useState(false);
   const closeTimer = useRef<number | null>(null);
@@ -80,11 +84,13 @@ export default function ArchiveScroll({
       <motion.div className="absolute left-1/2 top-full mt-5 z-50 -translate-x-1/2">
         <ArchivePaper
           isOpen={isOpen}
+          theme={theme}
           sectionCount={archiveSections.length}
           overlay={
             <ArchiveSubMenu
               open={expanded && activeItems.length > 0}
               items={activeItems}
+              palette={palette}
               onNavigate={(path) => {
                 onNavigate(path);
                 onClose();
@@ -98,17 +104,18 @@ export default function ArchiveScroll({
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 1.25, duration: 0.6 }}
-              className="text-[2.4rem] font-medium tracking-[0.08em] text-[#5a3c1d]"
-  style={{ fontFamily: "'Tiro Devanagari Hindi', serif" }}
->
-  लेखनी
+              className="font-serif text-[2rem] tracking-[0.35em]"
+              style={{ color: palette.ink }}
+            >
+              लेखनी
             </motion.h2>
 
             <motion.div
               initial={{ scaleX: 0 }}
               animate={{ scaleX: 1 }}
               transition={{ delay: 1.45, duration: 0.5 }}
-              className="mx-auto mt-5 h-px w-24 bg-[#b38a4b]/60"
+              className="mx-auto mt-5 h-px w-24"
+              style={{ backgroundColor: palette.accent, opacity: 0.6 }}
             />
           </div>
 
@@ -116,6 +123,7 @@ export default function ArchiveScroll({
             sections={archiveSections}
             activeSection={activeSection}
             onHover={setActiveSection}
+            palette={palette}
           />
         </ArchivePaper>
       </motion.div>

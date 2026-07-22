@@ -5,6 +5,8 @@ export interface Article {
   description: string;
   link: string;
   category: string;
+  /** Optional explicit slug override. If omitted, one is generated from the title. */
+  slug?: string;
 }
 
 export const articles: Article[] = [

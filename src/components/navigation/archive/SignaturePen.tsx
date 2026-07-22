@@ -1,35 +1,36 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { motion, useMotionValue, useReducedMotion } from "framer-motion";
+import { getArchivePalette, type ArchiveTheme } from "./archiveTheme";
 
 interface SignaturePenProps {
   /** Total seconds for enter -> write -> ink dot -> exit. */
   duration: number;
+  theme: ArchiveTheme;
   className?: string;
 }
-
-const INK = "#3B3226";
 
 // A short horizontal stroke standing in for the em dash.
 const DASH_PATH = "M12 44 L34 44";
 
-// A single continuous, stylized flourish — NOT a font. It carries the
-// rhythm of "Dev Udainiya" (tall entry strokes where D/U/d would rise,
-// small dips where v/y would fall) as one unbroken pen gesture, the way an
-// actual signature reads as a shape more than as printed letters.
-//
-// This is hand-plotted, not traced from a real signature, so treat it as a
-// placeholder with the right *feel*. If you (or a designer) trace an actual
-// signature into an SVG path, swap that `d` string in here — the entrance,
-// the draw-on, the ink dot, and the exit all key off path length and need
-// no other changes.
-const SIGNATURE_PATH =
-  "M44 44 " +
-  "c -3 -4 -2 -15 5 -19 c 7 -4 13 3 10 9 c -2 6 -10 8 -16 6 " +
-  "c 4 3 9 2 11 -2 c 3 5 6 5 8 0 c 2 6 6 6 8 0 " +
-  "c 3 -5 3 -15 9 -19 c 6 -4 12 3 9 9 c -2 6 -10 8 -16 6 " +
-  "c 4 3 10 1 12 -3 c 2 5 5 4 6 0 c 1 4 3 4 4 1 c 2 5 5 4 6 -1 " +
-  "c 2 5 6 7 9 3 c 2 -3 1 -8 -3 -9 c 3 5 6 4 7 -1 c 2 5 5 4 6 -1 " +
-  "c 3 4 9 2 10 -4";
+/**
+ * "Dev" as four separate strokes: D, the e-loop, the e-crossbar, v.
+ *
+ * WHY FOUR SEPARATE PATHS INSTEAD OF ONE PATH WITH MULTIPLE "M"s:
+ * stroke-dasharray/stroke-dashoffset restart their pattern at every `M`
+ * (pen-lift) inside a single <path>, but getPointAtLength() treats the same
+ * path as one continuous curve. Put both techniques on one multi-M path and
+ * they silently disagree the moment there's more than one letter-jump —
+ * which is exactly what caused the pen and the visible ink to draw two
+ * different things last time. Giving each stroke its own <path>, its own
+ * getTotalLength(), and its own dashoffset keeps the two perfectly in sync,
+ * because there is no longer a boundary for them to disagree across.
+ */
+const STROKES = [
+  "M44 44 L44 20 C53 20 59 26 59 32 C59 38 53 44 44 44", // D
+  "M79 36 C79 32 74 31 70 34 C66 37 66 42 70 45 C74 48 79 46 79 42", // e loop
+  "M67 39 L79 39", // e crossbar
+  "M86 34 L90 44 L94 34", // v
+];
 
 function lerp(a: number, b: number, t: number): number {
   return a + (b - a) * t;
@@ -54,14 +55,15 @@ const PHASE = {
   exit: [0.9, 1] as const,
 };
 
-export const SignaturePen: React.FC<SignaturePenProps> = ({ duration, className = "" }) => {
+export const SignaturePen: React.FC<SignaturePenProps> = ({ duration, theme, className = "" }) => {
+  const INK = getArchivePalette(theme).ink;
   const prefersReducedMotion = useReducedMotion();
 
   const dashRef = useRef<SVGPathElement>(null);
-  const signatureRef = useRef<SVGPathElement>(null);
+  const strokeRefs = useRef<Array<SVGPathElement | null>>([]);
 
   const [dashLength, setDashLength] = useState(0);
-  const [signatureLength, setSignatureLength] = useState(0);
+  const [strokeLengths, setStrokeLengths] = useState<number[]>([]);
   const [progress, setProgress] = useState(0);
 
   const penX = useMotionValue(240);
@@ -71,7 +73,7 @@ export const SignaturePen: React.FC<SignaturePenProps> = ({ duration, className 
 
   useEffect(() => {
     if (dashRef.current) setDashLength(dashRef.current.getTotalLength());
-    if (signatureRef.current) setSignatureLength(signatureRef.current.getTotalLength());
+    setStrokeLengths(STROKES.map((_, i) => strokeRefs.current[i]?.getTotalLength() ?? 0));
   }, []);
 
   // Reduced motion: skip the pen entirely, just reveal the finished mark.
@@ -99,11 +101,16 @@ export const SignaturePen: React.FC<SignaturePenProps> = ({ duration, className 
 
   const dashStart = { x: 12, y: 44 };
   const signatureEnd = useMemo(() => {
-    const node = signatureRef.current;
-    if (!node || signatureLength === 0) return { x: 130, y: 40 };
-    const pt = node.getPointAtLength(signatureLength);
+    const lastRef = strokeRefs.current[STROKES.length - 1];
+    const lastLength = strokeLengths[STROKES.length - 1] ?? 0;
+    if (!lastRef || lastLength === 0) return { x: 94, y: 34 };
+    const pt = lastRef.getPointAtLength(lastLength);
     return { x: pt.x, y: pt.y };
-  }, [signatureLength]);
+  }, [strokeLengths]);
+
+  // Each stroke gets an equal slice of the overall "write" phase.
+  const strokeLocalT = (writeT: number, index: number) =>
+    localProgress(writeT, index / STROKES.length, (index + 1) / STROKES.length);
 
   // Pen tip tracking + opacity, recomputed every frame from `progress`.
   useEffect(() => {
@@ -128,10 +135,20 @@ export const SignaturePen: React.FC<SignaturePenProps> = ({ duration, className 
       x = lerp(dashStart.x, 34, dashT);
       y = 44;
       opacity = 1;
-    } else if (progress <= PHASE.write[1] && signatureRef.current && signatureLength > 0) {
-      const pt = signatureRef.current.getPointAtLength(writeT * signatureLength);
-      x = pt.x;
-      y = pt.y;
+    } else if (progress <= PHASE.write[1]) {
+      // Which stroke is currently being drawn, and how far into it.
+      const activeIndex = Math.min(STROKES.length - 1, Math.floor(writeT * STROKES.length));
+      const localT = strokeLocalT(writeT, activeIndex);
+      const node = strokeRefs.current[activeIndex];
+      const len = strokeLengths[activeIndex] ?? 0;
+      if (node && len > 0) {
+        const pt = node.getPointAtLength(localT * len);
+        x = pt.x;
+        y = pt.y;
+      } else {
+        x = signatureEnd.x;
+        y = signatureEnd.y;
+      }
       opacity = 1;
     } else if (progress <= PHASE.dot[1]) {
       x = signatureEnd.x;
@@ -146,7 +163,7 @@ export const SignaturePen: React.FC<SignaturePenProps> = ({ duration, className 
     penX.set(x);
     penY.set(y);
     penOpacity.set(opacity);
-  }, [progress, signatureLength, signatureEnd, dashStart, penX, penY, penOpacity, prefersReducedMotion]);
+  }, [progress, strokeLengths, signatureEnd, dashStart, penX, penY, penOpacity, prefersReducedMotion]);
 
   const dashT = prefersReducedMotion ? 1 : localProgress(progress, ...PHASE.dash);
   const writeT = prefersReducedMotion ? 1 : localProgress(progress, ...PHASE.write);
@@ -170,17 +187,27 @@ export const SignaturePen: React.FC<SignaturePenProps> = ({ duration, className 
           strokeDasharray={dashLength}
           strokeDashoffset={dashLength * (1 - dashT)}
         />
-        <path
-          ref={signatureRef}
-          d={SIGNATURE_PATH}
-          fill="none"
-          stroke={INK}
-          strokeWidth={1.6}
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          strokeDasharray={signatureLength}
-          strokeDashoffset={signatureLength * (1 - writeT)}
-        />
+
+        {STROKES.map((d, i) => {
+          const len = strokeLengths[i] ?? 0;
+          const localT = strokeLocalT(writeT, i);
+          return (
+            <path
+              key={i}
+              ref={(el: SVGPathElement | null) => {
+                strokeRefs.current[i] = el;
+              }}
+              d={d}
+              fill="none"
+              stroke={INK}
+              strokeWidth={1.6}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeDasharray={len}
+              strokeDashoffset={len * (1 - localT)}
+            />
+          );
+        })}
 
         {/* The ink dot left where the pen lifts. */}
         <motion.circle

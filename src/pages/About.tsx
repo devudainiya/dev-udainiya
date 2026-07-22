@@ -13,9 +13,9 @@ export default function About({ t }: AboutProps) {
     <div className="max-w-4xl mx-auto px-4 py-12 space-y-16">
       {/* Page Title */}
       <div className="text-center space-y-2">
-        <h2 className="font-serif text-3xl md:text-4xl font-bold tracking-widest text-brand-gold uppercase">
+        <h1 className="font-serif text-3xl md:text-4xl font-bold tracking-widest text-brand-gold uppercase">
           {t.aboutTitle}
-        </h2>
+        </h1>
         <div className="w-12 h-[2px] bg-brand-gold mx-auto"></div>
       </div>
 
@@ -24,9 +24,9 @@ export default function About({ t }: AboutProps) {
       <section className="bg-brand-card border border-brand-gold/10 rounded-lg p-6 md:p-10 space-y-6 shadow-xl">
         <div className="flex items-center space-x-3 text-brand-gold">
           <Award className="w-6 h-6" />
-          <h3 className="font-serif text-xl md:text-2xl font-semibold tracking-wide">
+          <h2 className="font-serif text-xl md:text-2xl font-semibold tracking-wide">
             {t.aboutS1Title}
-          </h3>
+          </h2>
         </div>
         <p className="font-sans text-brand-text-secondary leading-relaxed text-sm md:text-base font-light space-y-4">
           {t.aboutS1Body}
@@ -39,9 +39,9 @@ export default function About({ t }: AboutProps) {
       <section className="bg-brand-card border border-brand-gold/10 rounded-lg p-6 md:p-10 space-y-6 shadow-xl">
         <div className="flex items-center space-x-3 text-brand-gold">
           <FileText className="w-6 h-6" />
-          <h3 className="font-serif text-xl md:text-2xl font-semibold tracking-wide">
+          <h2 className="font-serif text-xl md:text-2xl font-semibold tracking-wide">
             {t.aboutS2Title}
-          </h3>
+          </h2>
         </div>
         <p className="font-sans text-brand-text-secondary leading-relaxed text-sm md:text-base font-light mb-6">
           {t.aboutS2Body}
@@ -70,21 +70,21 @@ export default function About({ t }: AboutProps) {
         
         <div className="flex items-center space-x-3 text-brand-gold">
           <BookOpen className="w-6 h-6" />
-          <h3 className="font-serif text-xl md:text-2xl font-semibold tracking-wide">
+          <h2 className="font-serif text-xl md:text-2xl font-semibold tracking-wide">
             {t.aboutS3Title}
-          </h3>
+          </h2>
         </div>
         <div className="space-y-4">
-          <h4 className="font-serif text-lg text-brand-text font-medium tracking-wider">
+          <h3 className="font-serif text-lg text-brand-text font-medium tracking-wider">
             {t.novelTitle}
-          </h4>
+          </h3>
           <p className="font-sans text-brand-text-secondary leading-relaxed text-sm md:text-base font-light">
             {t.aboutS3Body}
           </p>
           <div className="pt-4">
             <button
               onClick={() => navigate("/novels")}
-              className="px-6 py-2.5 bg-brand-gold text-brand-bg text-xs font-sans font-semibold tracking-widest uppercase rounded hover:bg-brand-text hover:text-brand-bg transition-colors duration-300 shadow-md cursor-pointer"
+              className="px-6 py-2.5 bg-brand-gold text-brand-on-gold text-xs font-sans font-semibold tracking-widest uppercase rounded hover:bg-brand-text hover:text-brand-bg transition-colors duration-300 shadow-md cursor-pointer"
             >
               Learn More & Join Waitlist
             </button>

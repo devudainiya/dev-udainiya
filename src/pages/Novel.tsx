@@ -2,6 +2,7 @@ import FadeSection from "../components/fadesection";
 import React, { useState, useEffect } from "react";
 import { Mail, Loader2, CheckCircle, AlertCircle, BookOpen, Users } from "lucide-react";
 import { TranslationSchema } from "../data/translations";
+import { supabase, supabaseConfigError } from "../lib/supabase";
 
 interface NovelProps {
   t: TranslationSchema;
@@ -12,19 +13,32 @@ export default function Novel({ t }: NovelProps) {
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [feedbackMsg, setFeedbackMsg] = useState("");
   const [waitingListCount, setWaitingListCount] = useState<number | null>(null);
+  const [submittingEmail, setSubmittingEmail] = useState<string | null>(null);
 
-  // Fetch current waitlist count to provide rich local feedback
+  const normalizeEmail = (value: string) => value.trim().toLowerCase();
+
+  const isValidEmail = (value: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+
+  // Fetch current waitlist count to provide rich Supabase feedback
   const fetchCount = async () => {
+    if (supabaseConfigError) {
+      console.error("Supabase configuration error:", supabaseConfigError);
+      return;
+    }
+
     try {
-      const res = await fetch("/api/subscriptions");
-      if (res.ok) {
-        const data = await res.json();
-        if (data.success && Array.isArray(data.subscriptions)) {
-          setWaitingListCount(data.subscriptions.length);
-        }
+      const { count, error } = await supabase
+        .from("subscribers")
+        .select("*", { count: "exact", head: true });
+
+      if (error) {
+        console.error("Supabase waitlist count error:", error);
+        return;
       }
-    } catch (e) {
-      console.warn("Failed to fetch subscriptions count", e);
+
+      setWaitingListCount(count);
+    } catch (error) {
+      console.error("Network error while fetching waitlist count:", error);
     }
   };
 
@@ -34,38 +48,56 @@ export default function Novel({ t }: NovelProps) {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!email || !email.includes("@")) {
+    const cleanEmail = normalizeEmail(email);
+
+    if (!isValidEmail(cleanEmail)) {
       setStatus("error");
       setFeedbackMsg("Please enter a valid email address.");
       return;
     }
 
+    if (status === "loading" && submittingEmail === cleanEmail) {
+      console.warn("Duplicate waitlist submission prevented:", cleanEmail);
+      return;
+    }
+
+    if (supabaseConfigError) {
+      console.error("Supabase configuration error:", supabaseConfigError);
+      setStatus("error");
+      setFeedbackMsg("Subscription setup is incomplete. Please try again later.");
+      return;
+    }
+
     setStatus("loading");
     setFeedbackMsg("");
+    setSubmittingEmail(cleanEmail);
 
     try {
-      const response = await fetch("/api/subscribe", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({ email }),
-      });
+      const { error } = await supabase
+        .from("subscribers")
+        .insert({ email: cleanEmail });
 
-      const data = await response.json();
-
-      if (response.ok && data.success) {
-        setStatus("success");
-        setFeedbackMsg(data.message || t.novelSuccessMsg);
-        setEmail("");
-        fetchCount(); // Update the count in-place
-      } else {
+      if (error) {
+        console.error("Supabase waitlist insert error:", error);
         setStatus("error");
-        setFeedbackMsg(data.error || "An error occurred. Please try again.");
+        setFeedbackMsg(
+          error.code === "23505"
+            ? "You are already on the waiting list! Thank you."
+            : "Could not join the waiting list. Please try again."
+        );
+        return;
       }
+
+      setStatus("success");
+      setFeedbackMsg(t.novelSuccessMsg);
+      setEmail("");
+      await fetchCount(); // Update the count in-place
     } catch (error) {
+      console.error("Network error while joining waitlist:", error);
       setStatus("error");
-      setFeedbackMsg("Could not connect to the subscription server. Please try again later.");
+      setFeedbackMsg("Could not connect to the subscription service. Please try again later.");
+    } finally {
+      setSubmittingEmail(null);
     }
   };
 
@@ -95,12 +127,12 @@ export default function Novel({ t }: NovelProps) {
               DEV UDAINIYA
             </span>
             <div className="h-[1px] w-8 bg-brand-gold/30 mx-auto mb-4"></div>
-            <h3 className="font-serif text-lg leading-tight font-bold text-brand-text tracking-widest">
+            <p className="font-serif text-lg leading-tight font-bold text-brand-text tracking-widest">
               BEYOND
-            </h3>
-            <h3 className="font-serif text-lg leading-tight font-bold text-brand-text tracking-widest">
+            </p>
+            <p className="font-serif text-lg leading-tight font-bold text-brand-text tracking-widest">
               THE LINE
-            </h3>
+            </p>
           </div>
 
           <div className="text-center z-10 pb-4">
@@ -118,12 +150,12 @@ export default function Novel({ t }: NovelProps) {
           <span className="text-[10px] font-mono uppercase tracking-widest text-brand-muted-gold">
             NEW SCI-FI PROJECT
           </span>
-          <h2 className="font-serif text-3xl md:text-4xl lg:text-5xl font-bold tracking-wider text-brand-gold">
+          <h1 className="font-serif text-3xl md:text-4xl lg:text-5xl font-bold tracking-wider text-brand-gold">
             {t.novelTitle}
-          </h2>
-          <h3 className="font-serif text-base md:text-lg text-brand-text font-medium italic tracking-wide">
+          </h1>
+          <h2 className="font-serif text-base md:text-lg text-brand-text font-medium italic tracking-wide">
             {t.novelSubtitle}
-          </h3>
+          </h2>
           <p className="font-sans text-sm text-brand-text-secondary leading-relaxed font-light">
             {t.novelDesc}
           </p>
@@ -150,10 +182,10 @@ export default function Novel({ t }: NovelProps) {
 <FadeSection>
       {/* Chapters Outline Block */}
       <div className="bg-brand-card/50 border border-brand-gold/10 rounded-lg p-6 md:p-8 space-y-6">
-        <h3 className="font-serif text-xl font-semibold tracking-wide text-brand-text flex items-center gap-2">
+        <h2 className="font-serif text-xl font-semibold tracking-wide text-brand-text flex items-center gap-2">
           <BookOpen className="w-5 h-5 text-brand-gold" />
           <span>Chapter Outline & Progress Updates</span>
-        </h3>
+        </h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           {chapters.map((ch, idx) => (
             <div key={idx} className="bg-brand-bg/50 border border-brand-gold/10 rounded p-4 flex items-center justify-between text-xs font-mono">
@@ -175,9 +207,9 @@ export default function Novel({ t }: NovelProps) {
         <Mail className="w-8 h-8 text-brand-gold mx-auto" />
         
         <div className="space-y-2">
-          <h4 className="font-serif text-xl md:text-2xl font-bold text-brand-text tracking-wide">
+          <h2 className="font-serif text-xl md:text-2xl font-bold text-brand-text tracking-wide">
             {t.novelSignupTitle}
-          </h4>
+          </h2>
           <p className="font-sans text-xs md:text-sm text-brand-text-secondary font-light">
             Stay updated with Dev's writing progress, character blueprints, and launch dates.
           </p>
@@ -196,7 +228,7 @@ export default function Novel({ t }: NovelProps) {
           <button
             type="submit"
             disabled={status === "loading"}
-            className="px-6 py-3 bg-brand-gold text-brand-bg hover:bg-brand-text hover:text-brand-bg transition-colors text-xs md:text-sm font-sans font-bold uppercase tracking-wider rounded flex items-center justify-center gap-2 cursor-pointer disabled:opacity-55"
+            className="px-6 py-3 bg-brand-gold text-brand-on-gold hover:bg-brand-text hover:text-brand-bg transition-colors text-xs md:text-sm font-sans font-bold uppercase tracking-wider rounded flex items-center justify-center gap-2 cursor-pointer disabled:opacity-55"
           >
             {status === "loading" ? (
               <>

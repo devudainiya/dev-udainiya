@@ -1,10 +1,12 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
+import { getArchivePalette, type ArchiveTheme } from "./archiveTheme";
 
 interface HangingPaperProps {
   width: number;
   /** How long the initial unroll gesture takes, in seconds. */
   unrollDuration: number;
+  theme: ArchiveTheme;
   children: React.ReactNode;
   /**
    * Content that positions itself with absolute coordinates relative to the
@@ -19,10 +21,6 @@ interface HangingPaperProps {
 
 const DEFAULT_HEIGHT = 220;
 const MIN_HEIGHT = 120;
-
-const PAPER_LIGHT = "#FBF8EF";
-const PAPER_MID = "#F1E9D6";
-const PAPER_SHADOW = "#DCCFAF";
 
 // A slow, gravity-pulling-it-down ease — no spring, no overshoot.
 const UNROLL_EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
@@ -73,10 +71,12 @@ function buildManuscriptPath(width: number, height: number): string {
 export const HangingPaper: React.FC<HangingPaperProps> = ({
   width,
   unrollDuration,
+  theme,
   children,
   overlay,
   className = "",
 }) => {
+  const palette = getArchivePalette(theme);
   const prefersReducedMotion = useReducedMotion();
   const contentRef = useRef<HTMLDivElement>(null);
   const [measuredHeight, setMeasuredHeight] = useState<number | null>(null);
@@ -129,9 +129,9 @@ export const HangingPaper: React.FC<HangingPaperProps> = ({
         >
           <defs>
             <linearGradient id="archive-paper-gradient" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor={PAPER_LIGHT} />
-              <stop offset="60%" stopColor={PAPER_MID} />
-              <stop offset="100%" stopColor={PAPER_SHADOW} />
+              <stop offset="0%" stopColor={palette.paperLight} />
+              <stop offset="60%" stopColor={palette.paperMid} />
+              <stop offset="100%" stopColor={palette.paperShadow} />
             </linearGradient>
           </defs>
           <path d={pathData} fill="url(#archive-paper-gradient)" />

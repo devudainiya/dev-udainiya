@@ -9,7 +9,9 @@ import HindiStories from "./pages/HindiStories";
 import HindiPoetry from "./pages/HindiPoetry";
 import Novel from "./pages/Novel";
 import Contact from "./pages/Contact";
-import VimalPage from "./pages/VimalPage";
+import VimalLanding from "./pages/vimal/VimalLanding";
+import VimalProfile from "./pages/vimal/VimalProfile";
+import VimalCollection from "./pages/vimal/VimalCollection";
 
 import { TranslationSchema } from "./data/translations";
 
@@ -46,14 +48,38 @@ export default function AppRoutes({ t }: AppRoutesProps) {
       <Route path="/about" element={<About t={t} />} />
 
       <Route path="/articles" element={<EnglishWriting t={t} />} />
+      {/* NEW — per-article slug route, used for real shareable links + OG previews */}
+      <Route path="/articles/:slug" element={<EnglishWriting t={t} />} />
 
       <Route path="/hindi" element={<HindiWriting t={t} />} />
       
-      <Route path="/hindi/vimal" element={<VimalPage t={t} />} />
+      <Route
+  path="/hindi/vimal"
+  element={<VimalLanding t={t} />}
+/>
+
+<Route
+  path="/hindi/vimal/profile"
+  element={<VimalProfile t={t} />}
+/>
+
+<Route
+  path="/hindi/vimal/collection"
+  element={<VimalCollection t={t} />}
+/>
+{/* NEW — per-work slug route, deep-links straight into the reader */}
+<Route
+  path="/hindi/vimal/collection/:slug"
+  element={<VimalCollection t={t} />}
+/>
 
       <Route path="/hindi/stories" element={<HindiStories t={t} />} />
+      {/* NEW — per-story slug route, deep-links straight into the reader */}
+      <Route path="/hindi/stories/:slug" element={<HindiStories t={t} />} />
 
       <Route path="/hindi/poetry" element={<HindiPoetry t={t} />} />
+      {/* NEW — per-poem slug route, deep-links straight into the reader */}
+      <Route path="/hindi/poetry/:slug" element={<HindiPoetry t={t} />} />
 
       <Route path="/novels" element={<Novel t={t} />} />
 

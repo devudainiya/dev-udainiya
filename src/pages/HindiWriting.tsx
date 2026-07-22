@@ -1,15 +1,35 @@
+import { useState } from "react";
 import { hindiPieces } from "../data/hindi";
 import HindiCard from "../components/HindiCard";
+import ParchmentReader from "../components/vimal/ParchmentReader";
 import { TranslationSchema } from "../data/translations";
+import { getAllShareableWorks } from "../data/shareRegistry";
 
 interface HindiWritingProps {
   t: TranslationSchema;
+}
+
+interface ActiveWork {
+  title: string;
+  content: string;
+  subtitle?: string;
+  meta?: string;
 }
 
 export default function HindiWriting({ t }: HindiWritingProps) {
   // Separate stories and poems
   const stories = hindiPieces.filter((piece) => piece.category === "story");
   const poems = hindiPieces.filter((piece) => piece.category === "poem");
+
+  const shareableWorks = getAllShareableWorks();
+
+  const [activeWork, setActiveWork] = useState<ActiveWork | null>(null);
+  const [originRect, setOriginRect] = useState<DOMRect | null>(null);
+
+  const handleRead = (work: ActiveWork, rect: DOMRect) => {
+    setOriginRect(rect);
+    setActiveWork(work);
+  };
 
   return (
     <div className="max-w-4xl mx-auto px-4 py-12 space-y-16">
@@ -18,9 +38,9 @@ export default function HindiWriting({ t }: HindiWritingProps) {
         <span className="text-[10px] md:text-xs font-mono uppercase tracking-widest text-brand-muted-gold">
           Lekhani — Literary Works in Hindi
         </span>
-        <h2 className="font-serif text-3xl md:text-4xl lg:text-5xl font-bold tracking-wide text-brand-gold">
+        <h1 className="font-serif text-3xl md:text-4xl lg:text-5xl font-bold tracking-wide text-brand-gold">
           {t.hiWritingTitle}
-        </h2>
+        </h1>
         <p className="max-w-xl mx-auto font-sans text-sm text-brand-text-secondary font-light">
           {t.hiWritingSubtitle}
         </p>
@@ -30,9 +50,9 @@ export default function HindiWriting({ t }: HindiWritingProps) {
       {/* Stories Section */}
       <section className="space-y-6">
         <div className="flex items-center space-x-4">
-          <h3 className="font-serif text-xl md:text-2xl font-semibold tracking-wider text-brand-text">
+          <h2 className="font-serif text-xl md:text-2xl font-semibold tracking-wider text-brand-text">
             {t.storiesHeading}
-          </h3>
+          </h2>
           <div className="flex-grow h-[1px] bg-brand-gold/20"></div>
         </div>
 
@@ -46,7 +66,11 @@ export default function HindiWriting({ t }: HindiWritingProps) {
               description={story.description}
               fullText={story.fullText}
               readFullLabel={t.readFullText}
-              closeLabel={t.closePiece}
+              onRead={handleRead}
+              titleAs="h3"
+              shareWork={shareableWorks.find(
+                (w) => w.collectionPath === "/hindi/stories" && w.id === story.id
+              )}
             />
           ))}
         </div>
@@ -55,9 +79,9 @@ export default function HindiWriting({ t }: HindiWritingProps) {
       {/* Poems Section */}
       <section className="space-y-6">
         <div className="flex items-center space-x-4">
-          <h3 className="font-serif text-xl md:text-2xl font-semibold tracking-wider text-brand-text">
+          <h2 className="font-serif text-xl md:text-2xl font-semibold tracking-wider text-brand-text">
             {t.poemsHeading}
-          </h3>
+          </h2>
           <div className="flex-grow h-[1px] bg-brand-gold/20"></div>
         </div>
 
@@ -71,7 +95,11 @@ export default function HindiWriting({ t }: HindiWritingProps) {
               description={poem.description}
               fullText={poem.fullText}
               readFullLabel={t.readFullText}
-              closeLabel={t.closePiece}
+              onRead={handleRead}
+              titleAs="h3"
+              shareWork={shareableWorks.find(
+                (w) => w.collectionPath === "/hindi/poetry" && w.id === poem.id
+              )}
             />
           ))}
         </div>
@@ -82,6 +110,13 @@ export default function HindiWriting({ t }: HindiWritingProps) {
         <p className="font-mono text-xs text-brand-text-muted leading-relaxed">
         </p>
       </div>
+
+      <ParchmentReader
+        work={activeWork}
+        onClose={() => setActiveWork(null)}
+        originRect={originRect}
+        signatureText="धन्यवाद"
+      />
     </div>
   );
 }

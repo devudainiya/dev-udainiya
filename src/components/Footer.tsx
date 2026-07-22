@@ -42,38 +42,38 @@ export default function Footer({ t, }: FooterProps) {
     {/* Social Icons */}
     <div className="flex justify-center items-center gap-8 text-brand-gold">
 
-      <a
-        href="https://github.com/devudainiya1"
-        target="_blank"
-        rel="noopener noreferrer"
-        className="hover:text-brand-text transition-all duration-300 hover:scale-110"
-      >
-        <FaGithub size={20} />
-      </a>
+      <a 
+  href="https://github.com/devudainiya" 
+  target="_blank" 
+  rel="noopener noreferrer"
+  aria-label="GitHub profile"
+>
+  <FaGithub aria-hidden="true" />
+</a>
 
       <a
         href="https://www.linkedin.com/in/dev-udainiya-a9a72841b/"
         target="_blank"
         rel="noopener noreferrer"
-        className="hover:text-brand-text transition-all duration-300 hover:scale-110"
+        aria-label="linkedin profile"
       >
-        <FaLinkedin size={20} />
+        <FaLinkedin aria-hidden="true" />
       </a>
 
       <a
         href="https://medium.com/@devudainiya"
         target="_blank"
         rel="noopener noreferrer"
-        className="hover:text-brand-text transition-all duration-300 hover:scale-110"
+        aria-label="Medium profile"
       >
-        <FaMedium size={20} />
+        <FaMedium aria-hidden="true" />
       </a>
 
       <a
         href="mailto:devudainiya@outlook.com"
-        className="hover:text-brand-text transition-all duration-300 hover:scale-110"
+        aria-label="Mail profile "
       >
-        <FiMail size={20} />
+        <FiMail aria-hidden="true" />
       </a>
 
     </div>
@@ -82,7 +82,7 @@ export default function Footer({ t, }: FooterProps) {
     <div className="w-24 h-px bg-brand-gold/20 mx-auto"></div>
 
     {/* Copyright */}
-    <p className="font-mono text-xs text-brand-text-muted">
+    <p className="font-mono text-xs" style={{ color: 'rgba(26, 22, 18, 0.75)' }}>
       © {currentYear} Dev Udainiya - All rights reserved.
     </p>
 

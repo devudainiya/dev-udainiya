@@ -1,6 +1,8 @@
 import React from "react";
 import { ExternalLink, Calendar, Tag } from "lucide-react";
 import fadesection from "./fadesection";
+import ShareButton from "./share/ShareButton";
+import { ShareableWork } from "../lib/share/types";
 
 interface ArticleCardProps {
   key?: React.Key;
@@ -10,6 +12,8 @@ interface ArticleCardProps {
   link: string;
   category?: string;
   readLabel: string;
+  /** Shareable representation of this exact article (built via shareRegistry). */
+  shareWork?: ShareableWork;
 }
 
 export default function ArticleCard({
@@ -19,6 +23,7 @@ export default function ArticleCard({
   link,
   category,
   readLabel,
+  shareWork,
 }: ArticleCardProps) {
  return (
   <fadesection>
@@ -39,9 +44,9 @@ export default function ArticleCard({
         </div>
 
         {/* Title */}
-        <h4 className="font-serif text-lg md:text-xl font-medium text-brand-text group-hover:text-brand-gold transition-colors duration-300">
+        <h2 className="font-serif text-lg md:text-xl font-medium text-brand-text group-hover:text-brand-gold transition-colors duration-300">
           {title}
-        </h4>
+        </h2>
 
         {/* Description */}
         <p className="font-sans text-xs md:text-sm text-brand-text-secondary leading-relaxed font-light">
@@ -49,8 +54,8 @@ export default function ArticleCard({
         </p>
       </div>
 
-      {/* External Link Action */}
-      <div className="pt-6 border-t border-brand-gold/10 mt-6">
+      {/* External Link Action + Share */}
+      <div className="pt-6 border-t border-brand-gold/10 mt-6 flex items-center justify-between">
         <a
           href={link}
           target="_blank"
@@ -60,6 +65,8 @@ export default function ArticleCard({
           <span>{readLabel}</span>
           <ExternalLink className="w-3.5 h-3.5" />
         </a>
+
+        {shareWork && <ShareButton work={shareWork} />}
       </div>
     </div>
   </fadesection>

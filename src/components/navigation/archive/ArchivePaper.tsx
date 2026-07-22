@@ -3,7 +3,8 @@ import { AnimatePresence } from "framer-motion";
 import { TopRoll } from "./TopRoll";
 import { HangingPaper } from "./HangingPaper";
 import { SignaturePen } from "./SignaturePen";
-import { menuRevealCompleteAt } from "./archiveTiming";
+import { menuRevealCompleteAt } from "./Archivetiming";
+import type { ArchiveTheme } from "./archiveTheme";
 
 /**
  * ArchivePaper
@@ -31,6 +32,8 @@ export type ArchivePhase = "closed" | "active" | "signing" | "open";
 interface ArchivePaperProps {
   /** Controlled by the parent nav — true while the Archive trigger is hovered/active. */
   isOpen: boolean;
+  /** Which site theme is active, so paper/ink colors can match it. */
+  theme: ArchiveTheme;
   /** How many sections ArchiveMenu is rendering — needed to know when its
    *  last item finishes its entrance, so the pen doesn't start too early. */
   sectionCount: number;
@@ -56,6 +59,7 @@ const PEN_DURATION = 1;
 
 export const ArchivePaper: React.FC<ArchivePaperProps> = ({
   isOpen,
+  theme,
   sectionCount,
   children,
   overlay,
@@ -112,20 +116,20 @@ export const ArchivePaper: React.FC<ArchivePaperProps> = ({
     >
       <AnimatePresence>
         {isPaperMounted && (
-          <TopRoll key="archive-top-roll" width={PAPER_WIDTH} duration={ROLL_DURATION} />
+          <TopRoll width={PAPER_WIDTH} duration={ROLL_DURATION} theme={theme} />
         )}
       </AnimatePresence>
 
       <AnimatePresence>
         {isPaperMounted && (
           <HangingPaper
-            key="archive-hanging-paper"
             width={PAPER_WIDTH}
             unrollDuration={ROLL_DURATION}
+            theme={theme}
             overlay={overlay}
           >
             {children}
-            {isSignatureVisible && <SignaturePen duration={PEN_DURATION} />}
+            {isSignatureVisible && <SignaturePen duration={PEN_DURATION} theme={theme} />}
           </HangingPaper>
         )}
       </AnimatePresence>

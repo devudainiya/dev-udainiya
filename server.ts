@@ -4,6 +4,8 @@ import fs from "fs";
 import { exec } from "child_process";
 import { createServer as createViteServer } from "vite";
 import net from "net";
+import { buildSitemapXml } from "./src/lib/seo/sitemap";
+import { injectPageMeta, isAssetOrApiRequest } from "./src/lib/seo/injectMeta";
 
 function openBrowser(url: string) {
   const openCommand = process.platform === "win32"
@@ -51,85 +53,11 @@ async function startServer() {
   const app = express();
   const PORT = await findAvailablePort(3000);
 
-  // Body parsing middleware
-  app.use(express.json());
-
-  // Subscription API Endpoint
-  app.post("/api/subscribe", async (req, res) => {
-    try {
-      const { email } = req.body;
-      
-      if (!email || typeof email !== "string" || !email.includes("@")) {
-        return res.status(400).json({ 
-          success: false, 
-          error: "Invalid email address. Please enter a valid email." 
-        });
-      }
-
-      const cleanEmail = email.trim().toLowerCase();
-      
-      // Ensure the storage path exists
-      const dataDir = path.join(process.cwd(), "data");
-      if (!fs.existsSync(dataDir)) {
-        fs.mkdirSync(dataDir, { recursive: true });
-      }
-
-      const filePath = path.join(dataDir, "subscriptions.json");
-      let subscriptions: Array<{ email: string; date: string }> = [];
-
-      if (fs.existsSync(filePath)) {
-        try {
-          const fileContent = fs.readFileSync(filePath, "utf-8");
-          subscriptions = JSON.parse(fileContent);
-        } catch (parseError) {
-          console.error("Error parsing subscriptions.json, resetting to empty array", parseError);
-          subscriptions = [];
-        }
-      }
-
-      // Check if email already exists
-      const alreadySubscribed = subscriptions.some(sub => sub.email === cleanEmail);
-      if (alreadySubscribed) {
-        return res.status(200).json({ 
-          success: true, 
-          message: "You are already on the waiting list! Thank you." 
-        });
-      }
-
-      // Add new subscription
-      subscriptions.push({
-        email: cleanEmail,
-        date: new Date().toISOString()
-      });
-
-      fs.writeFileSync(filePath, JSON.stringify(subscriptions, null, 2), "utf-8");
-      console.log(`New subscriber added: ${cleanEmail}`);
-
-      return res.status(201).json({ 
-        success: true, 
-        message: "Successfully joined the waiting list!" 
-      });
-    } catch (error) {
-      console.error("Subscription error:", error);
-      return res.status(500).json({ 
-        success: false, 
-        error: "An unexpected server error occurred. Please try again." 
-      });
-    }
-  });
-
-  // Serve subscriptions list (helpful for testing or visual feedback in dev)
-  app.get("/api/subscriptions", (req, res) => {
-    const filePath = path.join(process.cwd(), "data", "subscriptions.json");
-    if (fs.existsSync(filePath)) {
-      try {
-        const fileContent = fs.readFileSync(filePath, "utf-8");
-        return res.json({ success: true, subscriptions: JSON.parse(fileContent) });
-      } catch (err) {
-        return res.status(500).json({ success: false, error: "Failed to read database." });
-      }
-    }
-    return res.json({ success: true, subscriptions: [] });
+  // sitemap.xml — always fresh, built from static routes + every work in
+  // the share registry. Lives before the dev/prod branch since it doesn't
+  // depend on Vite or the dist build.
+  app.get("/sitemap.xml", (_req, res) => {
+    res.set("Content-Type", "application/xml").send(buildSitemapXml());
   });
 
   // Integrate Vite or Serve Static Production assets
@@ -139,13 +67,46 @@ async function startServer() {
       server: { middlewareMode: true },
       appType: "spa",
     });
+
+    // Inject real per-page SEO/OG/JSON-LD tags into the HTML shell for
+    // every non-asset GET request before handing off to Vite's SPA
+    // transform.
+    app.use(async (req, res, next) => {
+      if (req.method !== "GET" || isAssetOrApiRequest(req.path)) return next();
+
+      try {
+        const templatePath = path.join(process.cwd(), "index.html");
+        let html = fs.readFileSync(templatePath, "utf-8");
+        html = await vite.transformIndexHtml(req.originalUrl, html);
+        const canonicalUrl = `${req.protocol}://${req.get("host")}${req.path}`;
+        html = injectPageMeta(html, req.path, canonicalUrl);
+        res.status(200).set({ "Content-Type": "text/html" }).end(html);
+      } catch (error) {
+        next(error);
+      }
+    });
+
     app.use(vite.middlewares);
   } else {
     console.log("Serving static production assets...");
     const distPath = path.join(process.cwd(), "dist");
+
     app.use(express.static(distPath));
-    app.get("*", (req, res) => {
-      res.sendFile(path.join(distPath, "index.html"));
+
+    // Same SEO/OG/JSON-LD injection as dev, reading the already-built
+    // HTML shell. Runs after static assets so real files (JS/CSS/images)
+    // are served as-is and never pass through here.
+    app.get("*", (req, res, next) => {
+      if (isAssetOrApiRequest(req.path)) return next();
+      try {
+        const templatePath = path.join(distPath, "index.html");
+        let html = fs.readFileSync(templatePath, "utf-8");
+        const canonicalUrl = `${req.protocol}://${req.get("host")}${req.path}`;
+        html = injectPageMeta(html, req.path, canonicalUrl);
+        res.status(200).set({ "Content-Type": "text/html" }).end(html);
+      } catch (error) {
+        next(error);
+      }
     });
   }
 

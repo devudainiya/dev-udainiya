@@ -1,6 +1,8 @@
-import React, { useState } from "react";
-import { BookOpen, ChevronDown, ChevronUp, Feather } from "lucide-react";
+import React, { useRef } from "react";
+import { BookOpen, Feather } from "lucide-react";
 import FadeSection from "./fadesection";
+import ShareButton from "./share/ShareButton";
+import { ShareableWork } from "../lib/share/types";
 
 interface HindiCardProps {
   key?: React.Key;
@@ -10,7 +12,17 @@ interface HindiCardProps {
   description: string;
   fullText: string;
   readFullLabel: string;
-  closeLabel: string;
+  onRead: (work: { title: string; content: string; subtitle?: string; meta?: string }, rect: DOMRect) => void;
+  /** Shareable representation of this exact piece — pass from the page (built via shareRegistry). */
+  shareWork?: ShareableWork;
+  /**
+   * Heading level for the card title. Use "h2" when this card sits
+   * directly under the page's own <h1> (e.g. /hindi/poetry, a flat list
+   * with no section subheading). Use "h3" when there's an <h2> section
+   * heading above it (e.g. the combined /hindi page's "Stories"/"Poems"
+   * sections). Defaults to "h2".
+   */
+  titleAs?: "h2" | "h3";
 }
 
 export default function HindiCard({
@@ -20,81 +32,74 @@ export default function HindiCard({
   description,
   fullText,
   readFullLabel,
-  closeLabel,
+  onRead,
+  shareWork,
+  titleAs = "h2",
 }: HindiCardProps) {
-  const [isExpanded, setIsExpanded] = useState(false);
+  const btnRef = useRef<HTMLButtonElement>(null);
+  const TitleTag = titleAs;
+
+  const handleOpen = () => {
+    const rect = btnRef.current?.getBoundingClientRect();
+    onRead(
+      {
+        title,
+        content: fullText,
+        subtitle: transliteration,
+        meta: category === "story" ? "कहानी · Story" : "कविता · Poem",
+      },
+      rect as DOMRect
+    );
+  };
 
   return (
-  <FadeSection>
-    <div className={`bg-brand-card border ${
-      isExpanded
-        ? "border-brand-gold"
-        : "border-brand-gold/20 hover:border-brand-gold/50"
-    } rounded-lg p-6 md:p-8 transition-all duration-300 shadow-lg flex flex-col justify-between`}>
-      <div className="space-y-4">
-        {/* Category badge */}
-        <div className="flex items-center gap-2 text-xs font-mono text-brand-muted-gold uppercase tracking-wider">
-          {category === "story" ? (
-            <>
-              <BookOpen className="w-3.5 h-3.5" />
-              <span>कहानी / Story</span>
-            </>
-          ) : (
-            <>
-              <Feather className="w-3.5 h-3.5" />
-              <span>कविता / Poem</span>
-            </>
-          )}
-        </div>
+    <FadeSection>
+      <div className="bg-brand-card border border-brand-gold/20 hover:border-brand-gold/50 rounded-lg p-6 md:p-8 transition-all duration-300 shadow-lg flex flex-col justify-between">
+        <div className="space-y-4">
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center gap-2 text-xs font-mono text-brand-muted-gold uppercase tracking-wider">
+              {category === "story" ? (
+                <>
+                  <BookOpen className="w-3.5 h-3.5" />
+                  <span>कहानी / Story</span>
+                </>
+              ) : (
+                <>
+                  <Feather className="w-3.5 h-3.5" />
+                  <span>कविता / Poem</span>
+                </>
+              )}
+            </div>
 
-        {/* Titles */}
-        <div>
-          <h3 className="font-serif text-2xl md:text-3xl font-bold text-brand-gold tracking-wide">
-            {title}
-          </h3>
-          {transliteration && (
-            <p className="font-sans text-xs text-brand-text-muted tracking-wider mt-0.5 font-light">
-              {transliteration}
-            </p>
-          )}
-        </div>
-
-        {/* Short description */}
-        <p className="font-sans text-xs md:text-sm text-brand-text-secondary leading-relaxed font-light">
-          {description}
-        </p>
-
-        {/* Full text reader */}
-        {isExpanded && (
-          <div className="mt-6 pt-6 border-t border-brand-gold/20 space-y-4 bg-brand-bg/80 p-5 rounded-lg border border-brand-gold/10 animate-fade-in">
-            {/* Split full text into paragraphs */}
-            {fullText.split("\n\n").map((para, idx) => (
-              <p
-                key={idx}
-                className="font-sans text-sm md:text-base text-brand-text leading-relaxed font-light whitespace-pre-wrap text-justify first-letter:text-lg first-letter:font-serif first-letter:text-brand-gold"
-              >
-                {para}
-              </p>
-            ))}
+            {shareWork && <ShareButton work={shareWork} />}
           </div>
-        )}
-      </div>
 
-      {/* Expand/Collapse Toggle Button */}
-      <div className="pt-6 mt-6 border-t border-brand-gold/10 flex justify-end">
-        <button
-          onClick={() => setIsExpanded(!isExpanded)}
-          className="inline-flex items-center gap-2 text-xs font-mono tracking-wider uppercase text-brand-gold hover:text-brand-text transition-colors cursor-pointer"
-        >
-          <span>{isExpanded ? closeLabel : readFullLabel}</span>
-          {isExpanded ? (
-            <ChevronUp className="w-4 h-4" />
-          ) : (
-            <ChevronDown className="w-4 h-4" />
-          )}
-        </button>
+          <div>
+            <TitleTag className="font-serif text-2xl md:text-3xl font-bold text-brand-gold tracking-wide">
+              {title}
+            </TitleTag>
+            {transliteration && (
+              <p className="font-sans text-xs text-brand-text-muted tracking-wider mt-0.5 font-light">
+                {transliteration}
+              </p>
+            )}
+          </div>
+
+          <p className="font-sans text-xs md:text-sm text-brand-text-secondary leading-relaxed font-light">
+            {description}
+          </p>
+        </div>
+
+        <div className="pt-6 mt-6 border-t border-brand-gold/10 flex justify-end">
+          <button
+            ref={btnRef}
+            onClick={handleOpen}
+            className="inline-flex items-center gap-2 text-xs font-mono tracking-wider uppercase text-brand-gold hover:text-brand-text transition-colors cursor-pointer"
+          >
+            <span>{readFullLabel}</span>
+          </button>
+        </div>
       </div>
-    </div>
-     </FadeSection>
+    </FadeSection>
   );
 }

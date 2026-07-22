@@ -1,6 +1,5 @@
-@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap');
 @import "tailwindcss";
-@import url('https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi&display=swap');
+
 @theme {
   --font-serif: "Cinzel", serif;
   --font-sans: "Inter", sans-serif;
@@ -11,6 +10,11 @@
   --color-brand-text: var(--theme-text-primary);
   --color-brand-text-secondary: var(--theme-text-secondary);
   --color-brand-text-muted: var(--theme-text-muted);
+  /* Dedicated color for text placed ON TOP of a gold background (buttons,
+     badges). Always dark, in every theme — unlike --color-brand-bg (the
+     page background, which is near-WHITE in light theme), this is what
+     actually gives text-on-gold enough contrast to pass WCAG AA. */
+  --color-brand-on-gold: var(--theme-on-gold);
 }
 
 /* Base Theme Configurations */
@@ -22,7 +26,8 @@
   --theme-muted-gold: #8a6e2f;
   --theme-text-primary: #ffffff;
   --theme-text-secondary: rgba(255, 255, 255, 0.8);
-  --theme-text-muted: rgba(255, 255, 255, 0.45);
+  --theme-text-muted: rgba(255, 255, 255, 0.55);
+  --theme-on-gold: #1a1612;
 }
 
 html[data-theme="light"] {
@@ -32,7 +37,8 @@ html[data-theme="light"] {
   --theme-muted-gold: #73591f;
   --theme-text-primary: #1a1612;
   --theme-text-secondary: rgba(26, 22, 18, 0.8);
-  --theme-text-muted: rgba(26, 22, 18, 0.5);
+  --theme-text-muted: rgba(26, 22, 18, 0.62);
+  --theme-on-gold: #1a1612;
 }
 
 html[data-theme="eyeprotection"] {
@@ -42,7 +48,8 @@ html[data-theme="eyeprotection"] {
   --theme-muted-gold: #68480b;
   --theme-text-primary: #3d2d1d;
   --theme-text-secondary: rgba(61, 45, 29, 0.85);
-  --theme-text-muted: rgba(61, 45, 29, 0.5);
+  --theme-text-muted: rgba(61, 45, 29, 0.62);
+  --theme-on-gold: #2a1d0f;
 }
 
 html[data-theme="bw"] {
@@ -52,7 +59,8 @@ html[data-theme="bw"] {
   --theme-muted-gold: #8c8c8c;
   --theme-text-primary: #ffffff;
   --theme-text-secondary: rgba(255, 255, 255, 0.85);
-  --theme-text-muted: rgba(255, 255, 255, 0.5);
+  --theme-text-muted: rgba(255, 255, 255, 0.6);
+  --theme-on-gold: #0a0a0a;
 }
 
 /* Custom scrollbar and base style updates for a premium author aesthetic */

@@ -2,6 +2,9 @@ import { useNavigate } from "react-router-dom";
 import { TranslationSchema } from "../data/translations";
 import { motion } from "framer-motion";
 
+import { HeroSearchBar } from "../components/navigation/archive/Herosearchbar";
+
+
 interface HomeProps {
   t: TranslationSchema;
 }
@@ -70,6 +73,23 @@ export default function Home({ t }: HomeProps) {
           className="h-px bg-brand-gold/30 mx-auto"
         />
 
+        {/* Search — sits below the name/subtitle/divider group and above
+            the bio quote, per the requested placement. delay=2 so it
+            appears a beat after everything else has settled. */}
+        <HeroSearchBar
+          delay={2}
+          onSearch={(query) => {
+            navigate(`/articles?search=${encodeURIComponent(query)}`);
+          }}
+          onResultSelect={(result) => {
+            if (result.external) {
+              window.location.href = result.path;
+              return;
+            }
+            navigate(result.path);
+          }}
+        />
+
         <motion.p
           initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
@@ -87,7 +107,7 @@ export default function Home({ t }: HomeProps) {
         >
           <button
             onClick={() => navigate("/articles")}
-            className="w-full sm:w-auto px-10 py-3.5 bg-brand-gold text-brand-bg font-sans font-semibold tracking-wider text-xs uppercase rounded transition-all duration-500 hover:scale-105 hover:shadow-xl shadow-brand-gold/20"
+            className="w-full sm:w-auto px-10 py-3.5 bg-brand-gold text-brand-on-gold font-sans font-semibold tracking-wider text-xs uppercase rounded transition-all duration-500 hover:scale-105 hover:shadow-xl shadow-brand-gold/20"
           >
             {t.btnReadWork}
           </button>

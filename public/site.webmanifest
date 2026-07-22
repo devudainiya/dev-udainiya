@@ -1,0 +1,21 @@
+{
+  "name": "Dev Udainiya — Novelist & Developer",
+  "short_name": "Dev Udainiya",
+  "description": "Fiction and essays on power and governance, in English and Hindi.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0d0b08",
+  "theme_color": "#c9a84c",
+  "icons": [
+    {
+      "src": "/favicon.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/favicon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

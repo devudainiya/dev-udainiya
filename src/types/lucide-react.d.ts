@@ -22,6 +22,11 @@ declare module 'lucide-react' {
   export const CheckCircle: any;
   export const AlertCircle: any;
   export const Users: any;
+  export const Send: any;
+  export const Link2: any;
+  export const Quote: any;
+  export const Download: any;
+  export const Share2: any;
   const AnyIcon: any;
   export default AnyIcon;
 }

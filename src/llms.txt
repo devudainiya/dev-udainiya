@@ -1,0 +1,18 @@
+# Dev Udainiya
+
+> Novelist, governance student, and developer. Fiction and essays on power and governance, written in English and Hindi. This site is a personal literary archive: poems, short stories, essays, an in-progress novel, and the preserved works of poet Baijnath Prasad Udainiya 'Vimal'.
+
+## Main Sections
+
+- [About](https://devudainiya.com/about): Biography and background of the author.
+- [The Ruler's Playbook (Articles)](https://devudainiya.com/articles): Weekly English essays on power, governance, and history.
+- [Lekhani (Hindi Writing)](https://devudainiya.com/hindi): Hindi poems and short stories.
+- [Hindi Poetry](https://devudainiya.com/hindi/poetry): A collection of Hindi poems.
+- [Hindi Stories](https://devudainiya.com/hindi/stories): A collection of Hindi short stories.
+- [Vimal Collection](https://devudainiya.com/hindi/vimal): Archive of the poems and stories of Baijnath Prasad Udainiya 'Vimal' (1939–2020).
+- [Beyond the Line (Novel)](https://devudainiya.com/novels): An in-progress literary science fiction novel.
+- [Contact](https://devudainiya.com/contact): How to reach the author.
+
+## Sitemap
+
+- [XML Sitemap](https://devudainiya.com/sitemap.xml): Full, always-current list of every page, poem, story, and article on the site.
