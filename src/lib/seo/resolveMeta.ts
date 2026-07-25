@@ -123,18 +123,22 @@ export function resolvePageMeta(pathname: string): PageMeta {
     };
   }
 
-  // Unknown path (typo'd URL, future page not yet added to staticRoutes,
-  // etc.) — still return sensible defaults rather than leaving the page
-  // with no meta at all.
+  // Unknown path (typo'd URL, a real 404, or a future page not yet added
+  // to staticRoutes) — still return sensible defaults rather than leaving
+  // the page with no meta at all, but mark it noIndex: a URL that doesn't
+  // correspond to a real page should never end up in Google's index just
+  // because the server technically responds 200 (unavoidable for a
+  // client-routed SPA without a much bigger architecture change).
   return {
-    title: SITE_NAME,
-    description: "Dev Udainiya writes fiction and essays on power and governance, in English and Hindi.",
+    title: `Page Not Found — ${SITE_NAME}`,
+    description: "The page you're looking for doesn't exist.",
     canonicalPath: pathname,
     ogType: "website",
     ogImage: DEFAULT_OG_IMAGE,
     language: "en",
-    keywords: ["Dev Udainiya"],
+    keywords: [],
     author: DEFAULT_AUTHOR,
     structuredData: [websiteSchema()],
+    noIndex: true,
   };
 }

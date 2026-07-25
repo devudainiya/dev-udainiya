@@ -9,6 +9,7 @@ import HindiStories from "./pages/HindiStories";
 import HindiPoetry from "./pages/HindiPoetry";
 import Novel from "./pages/Novel";
 import Contact from "./pages/Contact";
+import NotFound from "./pages/NotFound";
 import VimalLanding from "./pages/vimal/VimalLanding";
 import VimalProfile from "./pages/vimal/VimalProfile";
 import VimalCollection from "./pages/vimal/VimalCollection";
@@ -84,6 +85,10 @@ export default function AppRoutes({ t }: AppRoutesProps) {
       <Route path="/novels" element={<Novel t={t} />} />
 
       <Route path="/contact" element={<Contact t={t} />} />
+
+      {/* Catch-all — must stay last. Any path that doesn't match one of
+          the routes above renders NotFound instead of a blank page. */}
+      <Route path="*" element={<NotFound />} />
         </Routes>
   </motion.div>
 </AnimatePresence>

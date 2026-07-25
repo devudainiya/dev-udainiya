@@ -1,30 +1,44 @@
 import { Link } from "react-router-dom";
 
+/**
+ * Catch-all 404. Since this is a client-routed SPA, the server always
+ * responds with HTTP 200 for any path (that's what makes direct links to
+ * /hindi/poetry/seemant etc. work on refresh) — there's no way to send a
+ * true 404 status code without a much bigger architecture change. What we
+ * *can* do, and do via resolveMeta.ts's fallback branch, is mark unknown
+ * paths noindex — so search engines don't index a "page not found" URL
+ * even though it technically returns 200.
+ */
 export default function NotFound() {
   return (
-    <div className="flex min-h-[60vh] items-center justify-center px-4 py-16 text-center">
-      <div className="max-w-xl rounded-xl border border-brand-gold/20 bg-brand-card p-8 shadow-2xl">
-        <p className="text-[10px] font-mono uppercase tracking-[0.3em] text-brand-muted-gold">
-          404
-        </p>
-        <h1 className="mt-3 font-serif text-3xl font-bold tracking-widest text-brand-gold uppercase">
-          Page Not Found
-        </h1>
-        <p className="mt-4 font-sans text-sm text-brand-text-secondary">
-          The page you requested could not be found. Return to the main writing or contact pages to continue browsing.
-        </p>
-        <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
+    <div className="flex flex-col items-center justify-center min-h-[70vh] px-4 text-center">
+      <div className="max-w-lg mx-auto space-y-8">
+        <div className="space-y-3">
+          <span className="block font-serif text-7xl md:text-8xl text-brand-gold">404</span>
+          <div className="w-16 h-px bg-brand-gold/40 mx-auto"></div>
+        </div>
+
+        <div className="space-y-3">
+          <h1 className="font-serif text-2xl md:text-3xl font-bold tracking-wide text-brand-text">
+            This page doesn't exist
+          </h1>
+          <p className="font-sans text-sm md:text-base text-brand-text-secondary font-light leading-relaxed">
+            The page you're looking for may have been moved, renamed, or never existed in the first place.
+          </p>
+        </div>
+
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
           <Link
             to="/"
-            className="rounded border border-brand-gold/40 px-4 py-2 text-xs font-mono uppercase tracking-wider text-brand-gold"
+            className="w-full sm:w-auto px-8 py-3 bg-brand-gold text-brand-on-gold font-sans font-semibold tracking-wider text-xs uppercase rounded transition-all duration-300 hover:scale-105"
           >
-            Back Home
+            Back to Home
           </Link>
           <Link
-            to="/contact"
-            className="rounded bg-brand-gold px-4 py-2 text-xs font-mono uppercase tracking-wider text-brand-bg"
+            to="/hindi"
+            className="w-full sm:w-auto px-8 py-3 border border-brand-gold/50 text-brand-gold rounded transition-all duration-300 hover:scale-105 hover:border-brand-text hover:text-brand-text"
           >
-            Contact Me
+            Browse Lekhani
           </Link>
         </div>
       </div>
