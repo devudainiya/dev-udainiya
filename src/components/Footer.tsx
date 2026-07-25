@@ -65,15 +65,17 @@ export default function Footer({ t, }: FooterProps) {
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Medium profile"
+        className="hover:text-brand-text transition-all duration-300 hover:scale-110"
       >
-        <FaMedium aria-hidden="true" />
+        <FaMedium size={20} aria-hidden="true" />
       </a>
 
       <a
         href="mailto:devudainiya@outlook.com"
-        aria-label="Mail profile "
+        aria-label="Email Dev Udainiya"
+        className="hover:text-brand-text transition-all duration-300 hover:scale-110"
       >
-        <FiMail aria-hidden="true" />
+        <FiMail size={20} aria-hidden="true" />
       </a>
 
     </div>
@@ -82,7 +84,7 @@ export default function Footer({ t, }: FooterProps) {
     <div className="w-24 h-px bg-brand-gold/20 mx-auto"></div>
 
     {/* Copyright */}
-    <p className="font-mono text-xs" style={{ color: 'rgba(26, 22, 18, 0.75)' }}>
+    <p className="font-mono text-xs text-brand-text-muted">
       © {currentYear} Dev Udainiya - All rights reserved.
     </p>
 

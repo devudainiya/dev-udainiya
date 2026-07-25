@@ -4,15 +4,15 @@
 
 ## Main Sections
 
-- [About](https://devudainiya.com/about): Biography and background of the author.
-- [The Ruler's Playbook (Articles)](https://devudainiya.com/articles): Weekly English essays on power, governance, and history.
-- [Lekhani (Hindi Writing)](https://devudainiya.com/hindi): Hindi poems and short stories.
-- [Hindi Poetry](https://devudainiya.com/hindi/poetry): A collection of Hindi poems.
-- [Hindi Stories](https://devudainiya.com/hindi/stories): A collection of Hindi short stories.
-- [Vimal Collection](https://devudainiya.com/hindi/vimal): Archive of the poems and stories of Baijnath Prasad Udainiya 'Vimal' (1939–2020).
-- [Beyond the Line (Novel)](https://devudainiya.com/novels): An in-progress literary science fiction novel.
-- [Contact](https://devudainiya.com/contact): How to reach the author.
+- [About](https://www.devudainiya.com/about): Biography and background of the author.
+- [The Ruler's Playbook (Articles)](https://www.devudainiya.com/articles): Weekly English essays on power, governance, and history.
+- [Lekhani (Hindi Writing)](https://www.devudainiya.com/hindi): Hindi poems and short stories.
+- [Hindi Poetry](https://www.devudainiya.com/hindi/poetry): A collection of Hindi poems.
+- [Hindi Stories](https://www.devudainiya.com/hindi/stories): A collection of Hindi short stories.
+- [Vimal Collection](https://www.devudainiya.com/hindi/vimal): Archive of the poems and stories of Baijnath Prasad Udainiya 'Vimal' (1939–2020).
+- [Beyond the Line (Novel)](https://www.devudainiya.com/novels): An in-progress literary science fiction novel.
+- [Contact](https://www.devudainiya.com/contact): How to reach the author.
 
 ## Sitemap
 
-- [XML Sitemap](https://devudainiya.com/sitemap.xml): Full, always-current list of every page, poem, story, and article on the site.
+- [XML Sitemap](https://www.devudainiya.com/sitemap.xml): Full, always-current list of every page, poem, story, and article on the site.

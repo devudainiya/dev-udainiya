@@ -4,17 +4,12 @@ import {
   FaWhatsapp,
   FaTelegram,
   FaFacebookF,
-  FaFacebookMessenger,
   FaXTwitter,
   FaLinkedinIn,
   FaRedditAlien,
   FaPinterestP,
   FaInstagram,
-  FaThreads,
-} 
-
-from "react-icons/fa6";
-import { SiSubstack } from "react-icons/si";
+} from "react-icons/fa6";
 import { Mail, Link2, Quote, Download, Share2, X, Check } from "lucide-react";
 import { ShareableWork } from "../../lib/share/types";
 import { useShare } from "../../hooks/useShare";
@@ -31,12 +26,10 @@ const PLATFORM_ICONS: { platform: SharePlatform; icon: React.ReactNode; label: s
   { platform: "whatsapp", icon: <FaWhatsapp />, label: "WhatsApp" },
   { platform: "telegram", icon: <FaTelegram />, label: "Telegram" },
   { platform: "facebook", icon: <FaFacebookF />, label: "Facebook" },
-  { platform: "messenger", icon: <FaFacebookMessenger />, label: "Messenger" },
   { platform: "x", icon: <FaXTwitter />, label: "X" },
   { platform: "linkedin", icon: <FaLinkedinIn />, label: "LinkedIn" },
   { platform: "reddit", icon: <FaRedditAlien />, label: "Reddit" },
   { platform: "pinterest", icon: <FaPinterestP />, label: "Pinterest" },
-  { platform: "threads", icon: <FaThreads />, label: "Threads" },
   { platform: "email", icon: <Mail size={16} />, label: "Email" },
 ];
 
@@ -45,11 +38,6 @@ export default function SharePanel({ work, onClose }: SharePanelProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
   const share = useShare(work);
-
-  const requestClose = () => {
-    setIsOpen(false);
-    window.setTimeout(onClose, prefersReducedMotion ? 50 : CLOSE_DURATION * 1000);
-  };
 
   useEffect(() => {
     setIsOpen(true);
@@ -63,9 +51,13 @@ export default function SharePanel({ work, onClose }: SharePanelProps) {
       document.body.style.overflow = previousOverflow;
       window.removeEventListener("keydown", onKeyDown);
     };
-    // requestClose intentionally keeps the current animation timing snapshot.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  const requestClose = () => {
+    setIsOpen(false);
+    window.setTimeout(onClose, prefersReducedMotion ? 50 : CLOSE_DURATION * 1000);
+  };
 
   const flash = (message: string) => {
     setNotice(message);
@@ -78,41 +70,32 @@ export default function SharePanel({ work, onClose }: SharePanelProps) {
   };
 
   const handlePlatform = (platform: SharePlatform) => {
-    const opened = share.openPlatform(platform);
-    if (!opened) flash("Could not open this share option. Copy Link is ready below");
+    share.openPlatform(platform);
   };
 
   const handleInstagram = async () => {
-    const copied = await share.copy(share.instagramCaption, "caption");
-    flash(
-      copied
-        ? "Caption copied. Download the card below to post on Instagram"
-        : "Could not copy the caption. Please try Copy Link instead"
-    );
+    await share.copy(share.instagramCaption, "caption");
+    flash("Caption copied — download the card below to post on Instagram");
   };
 
   const handleSubstack = async () => {
-    const copied = await share.copy(share.copyLinkText, "link");
-    flash(
-      copied
-        ? "Substack does not support direct web sharing. Link copied instead"
-        : "Could not copy the link. Please try again"
-    );
+    await share.copy(share.copyLinkText, "link");
+    flash("Substack doesn't support direct sharing — link copied instead");
   };
 
   const handleCopyLink = async () => {
-    const copied = await share.copy(share.copyLinkText, "link");
-    flash(copied ? "Link copied to clipboard" : "Could not copy the link. Please try again");
+    await share.copy(share.copyLinkText, "link");
+    flash("Link copied to clipboard");
   };
 
   const handleCopyQuote = async () => {
-    const copied = await share.copy(share.copyQuoteText, "quote");
-    flash(copied ? "Quote copied to clipboard" : "Could not copy the quote. Please try again");
+    await share.copy(share.copyQuoteText, "quote");
+    flash("Quote copied to clipboard");
   };
 
   const handleDownloadCard = async () => {
-    const downloaded = await share.downloadShareCard(true);
-    flash(downloaded ? "Share card downloaded" : "Could not prepare the share card");
+    await share.downloadShareCard(true);
+    flash("Share card downloaded");
   };
 
   const listVariants = {
@@ -133,6 +116,7 @@ export default function SharePanel({ work, onClose }: SharePanelProps) {
       aria-modal="true"
       aria-label={`Share ${work.title}`}
     >
+      {/* backdrop */}
       <motion.div
         className="absolute inset-0 bg-black/70 backdrop-blur-sm"
         initial={{ opacity: 0 }}
@@ -141,6 +125,7 @@ export default function SharePanel({ work, onClose }: SharePanelProps) {
         onClick={requestClose}
       />
 
+      {/* floating manuscript panel: fade -> unfold -> content */}
       <motion.div
         className="relative w-full max-w-sm overflow-hidden rounded-2xl"
         style={{
@@ -148,9 +133,6 @@ export default function SharePanel({ work, onClose }: SharePanelProps) {
             "linear-gradient(180deg, #f7f0de 0%, #efe1bf 45%, #d8ba83 100%)",
           boxShadow: "0 24px 60px rgba(59,46,26,0.35)",
           border: "1px solid #c7a26a",
-          willChange: "transform, opacity",
-           transform: "translateZ(0)",  
-    WebkitTransform: "translateZ(0)",
         }}
         initial={{ opacity: 0, scale: 0.92, y: 24 }}
         animate={{
@@ -160,13 +142,9 @@ export default function SharePanel({ work, onClose }: SharePanelProps) {
         }}
         transition={{ duration: isOpen ? 0.4 : CLOSE_DURATION, ease: [0.16, 1, 0.3, 1] }}
       >
+        {/* paper unfold */}
         <motion.div
           className="origin-top"
-          style={{
-    willChange: "clip-path",  
-    transform: "translateZ(0)",
-    WebkitTransform: "translateZ(0)", 
-  }}
           initial={{ clipPath: "inset(0% 0% 100% 0%)" }}
           animate={{
             clipPath: isOpen ? "inset(0% 0% 0% 0%)" : "inset(0% 0% 100% 0%)",
@@ -179,9 +157,8 @@ export default function SharePanel({ work, onClose }: SharePanelProps) {
         >
           <div className="max-h-[80vh] overflow-y-auto px-6 py-6" style={{ color: "#2a2015" }}>
             <button
-              type="button"
               onClick={requestClose}
-              aria-label="Close share panel"
+              aria-label="Close"
               className="absolute right-4 top-4 opacity-60 hover:opacity-100 transition-opacity"
             >
               <X size={18} />
@@ -193,9 +170,9 @@ export default function SharePanel({ work, onClose }: SharePanelProps) {
             <h3 className="mt-1 text-center font-serif text-xl leading-snug">{work.title}</h3>
             <div className="mx-auto mt-4 h-px w-14" style={{ backgroundColor: "#c7a26a" }} />
 
+            {/* Native share — prioritized per platform support rules */}
             {share.canNativeShare && (
               <motion.button
-                type="button"
                 variants={itemVariants}
                 initial="hidden"
                 animate={isOpen ? "visible" : "hidden"}
@@ -208,6 +185,7 @@ export default function SharePanel({ work, onClose }: SharePanelProps) {
               </motion.button>
             )}
 
+            {/* Platform grid */}
             <motion.div
               className="mt-6 grid grid-cols-4 gap-3"
               variants={listVariants}
@@ -216,7 +194,6 @@ export default function SharePanel({ work, onClose }: SharePanelProps) {
             >
               {PLATFORM_ICONS.map(({ platform, icon, label }) => (
                 <motion.button
-                  type="button"
                   key={platform}
                   variants={itemVariants}
                   transition={{ duration: 0.25 }}
@@ -237,8 +214,8 @@ export default function SharePanel({ work, onClose }: SharePanelProps) {
                 </motion.button>
               ))}
 
+              {/* Instagram — special handling, no direct web share */}
               <motion.button
-                type="button"
                 variants={itemVariants}
                 transition={{ duration: 0.25 }}
                 onClick={handleInstagram}
@@ -257,8 +234,8 @@ export default function SharePanel({ work, onClose }: SharePanelProps) {
                 </span>
               </motion.button>
 
+              {/* Substack — special handling, no direct web share */}
               <motion.button
-                type="button"
                 variants={itemVariants}
                 transition={{ duration: 0.25 }}
                 onClick={handleSubstack}
@@ -267,10 +244,10 @@ export default function SharePanel({ work, onClose }: SharePanelProps) {
                 className="flex flex-col items-center gap-1.5"
               >
                 <span
-                  className="flex h-10 w-10 items-center justify-center rounded-full text-sm transition-transform hover:scale-110"
+                  className="flex h-10 w-10 items-center justify-center rounded-full text-sm font-serif font-bold transition-transform hover:scale-110"
                   style={{ background: "#2a2015", color: "#e8d9a8" }}
                 >
-                  <SiSubstack />
+                  S
                 </span>
                 <span className="text-[9px] font-mono uppercase tracking-wide opacity-60">
                   Substack
@@ -280,20 +257,25 @@ export default function SharePanel({ work, onClose }: SharePanelProps) {
 
             <div className="mt-6 border-t" style={{ borderColor: "rgba(199,162,106,0.5)" }} />
 
+            {/* Copy + card actions */}
             <div className="mt-4 space-y-2">
               <ActionRow
-                icon={share.copied === "link" ? <Check size={14} /> : <Link2 size={14} />}
+                icon={
+                  share.copied === "link" ? <Check size={14} /> : <Link2 size={14} />
+                }
                 label={share.copied === "link" ? "Copied!" : "Copy Link"}
                 onClick={handleCopyLink}
               />
               <ActionRow
-                icon={share.copied === "quote" ? <Check size={14} /> : <Quote size={14} />}
+                icon={
+                  share.copied === "quote" ? <Check size={14} /> : <Quote size={14} />
+                }
                 label={share.copied === "quote" ? "Copied!" : "Copy Quote"}
                 onClick={handleCopyQuote}
               />
               <ActionRow
                 icon={<Download size={14} />}
-                label={share.generatingCard ? "Preparing card..." : "Download Share Card"}
+                label={share.generatingCard ? "Preparing card…" : "Download Share Card"}
                 onClick={handleDownloadCard}
                 disabled={share.generatingCard}
               />
@@ -306,7 +288,6 @@ export default function SharePanel({ work, onClose }: SharePanelProps) {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0 }}
                   className="mt-4 text-center text-[11px] font-mono opacity-70"
-                  aria-live="polite"
                 >
                   {notice}
                 </motion.p>
@@ -332,7 +313,6 @@ function ActionRow({
 }) {
   return (
     <button
-      type="button"
       onClick={onClick}
       disabled={disabled}
       className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-xs font-mono uppercase tracking-wider transition-colors hover:bg-black/5 disabled:opacity-50"

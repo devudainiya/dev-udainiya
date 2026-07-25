@@ -5,7 +5,7 @@ import { ShareableWork } from "./types";
  * the server (where there's no `window`) and as a fallback on the client.
  * TODO: replace with your real deployed domain before going live.
  */
-export const SITE_URL = "https://devudainiya.com";
+export const SITE_URL = "https://www.devudainiya.com";
 
 export const SITE_NAME = "Dev Udainiya";
 

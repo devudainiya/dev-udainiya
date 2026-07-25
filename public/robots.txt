@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /api/
 
-Sitemap: https://devudainiya.com/sitemap.xml
+Sitemap: https://www.devudainiya.com/sitemap.xml

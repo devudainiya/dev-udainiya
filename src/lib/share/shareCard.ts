@@ -118,7 +118,7 @@ export async function generateShareCardBlob(
   // ---- site branding ----
   ctx.font = "500 26px Inter, sans-serif";
   ctx.fillStyle = "rgba(42,32,21,0.55)";
-  ctx.fillText("Lekhani · devudainiya.com", centerX, height - 200);
+  ctx.fillText("Lekhani · www.devudainiya.com", centerX, height - 200);
 
   // ---- optional QR code (loaded from a public QR image API at draw time) ----
   if (opts.includeQr) {
