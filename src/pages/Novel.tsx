@@ -103,10 +103,10 @@ export default function Novel({ t }: NovelProps) {
 
   // Static chapters layout for rich content structure
   const chapters = [
-    { num: "I", title: "The Silent Watchers", status: "Completed" },
-    { num: "II", title: "The Last Copper Coin", status: "Completed" },
-    { num: "III", title: "Echoes of the Grid", status: "Writing" },
-    { num: "IV", title: "Across the Obsidian Wall", status: "Drafting" },
+    { num: "I", title: "At the Edge of the Endless Sea", status: "Completed" },
+    { num: "II", title: "A Morning That Felt Like Dying Light", status: "Completed" },
+    { num: "III", title: "The Wall No One Crosses", status: "Completed" },
+    { num: "IV", title: "From the Edge to the Heart", status: "Drafting" },
   ];
 
   return (
@@ -168,11 +168,11 @@ export default function Novel({ t }: NovelProps) {
             </div>
             {/* Dynamic visual bar progress */}
             <div className="w-full h-2 bg-brand-bg border border-brand-gold/15 rounded-full overflow-hidden">
-              <div className="h-full bg-brand-gold rounded-full w-2/3"></div>
+              <div className="h-full bg-brand-gold rounded-full w-1/5"></div>
             </div>
             <div className="flex justify-between text-[10px] font-mono text-brand-text-muted">
               <span>First Draft</span>
-              <span>65% Drafted</span>
+              <span>20% Drafted</span>
               <span>Ready for Review</span>
             </div>
           </div>
