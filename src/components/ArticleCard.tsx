@@ -1,8 +1,9 @@
 import React from "react";
 import { ExternalLink, Calendar, Tag } from "lucide-react";
-import fadesection from "./fadesection";
+import FadeSection from "./Fadesection";
 import ShareButton from "./share/ShareButton";
 import { ShareableWork } from "../lib/share/types";
+
 
 interface ArticleCardProps {
   key?: React.Key;
@@ -26,7 +27,7 @@ export default function ArticleCard({
   shareWork,
 }: ArticleCardProps) {
  return (
-  <fadesection>
+  <FadeSection>
     <div className="bg-brand-card border border-brand-gold/20 hover:border-brand-gold rounded-lg p-6 flex flex-col justify-between transition-all duration-300 shadow-lg hover:shadow-xl hover:shadow-brand-gold/5 group">
       <div className="space-y-4">
         {/* Category & Date */}
@@ -69,6 +70,6 @@ export default function ArticleCard({
         {shareWork && <ShareButton work={shareWork} />}
       </div>
     </div>
-  </fadesection>
+  </FadeSection>
 );
 }

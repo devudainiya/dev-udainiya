@@ -2,7 +2,7 @@ import { articles } from "../data/articles";
 import ArticleCard from "../components/ArticleCard";
 import { TranslationSchema } from "../data/translations";
 import { getAllShareableWorks } from "../data/shareRegistry";
-
+import SubstackEmbed from "../components/SubstackEmbed";
 interface EnglishWritingProps {
   t: TranslationSchema;
 }
@@ -43,12 +43,8 @@ export default function EnglishWriting({ t }: EnglishWritingProps) {
           />
         ))}
       </div>
-
-      {/* Footer-like note indicating simple array modification */}
-      <div className="bg-brand-card/50 border border-brand-gold/10 rounded-lg p-6 text-center max-w-lg mx-auto">
-        <p className="font-mono text-xs text-brand-text-muted leading-relaxed">
-        </p>
-      </div>
+      {/* Substack Embed */}
+            <SubstackEmbed />
     </div>
   );
 }

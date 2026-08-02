@@ -1,7 +1,7 @@
 import { BookOpen, Award, FileText } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { TranslationSchema } from "../data/translations";
-import FadeSection from "../components/fadesection";
+import FadeSection from "../components/Fadesection";
 
 interface AboutProps {
   t: TranslationSchema;

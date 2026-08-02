@@ -1,6 +1,6 @@
 import React, { useRef } from "react";
 import { BookOpen, Feather } from "lucide-react";
-import FadeSection from "./fadesection";
+import FadeSection from "./Fadesection";
 import ShareButton from "./share/ShareButton";
 import { ShareableWork } from "../lib/share/types";
 

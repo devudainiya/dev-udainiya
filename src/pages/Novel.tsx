@@ -1,4 +1,4 @@
-import FadeSection from "../components/fadesection";
+import FadeSection from "../components/Fadesection";
 import React, { useState, useEffect } from "react";
 import { Mail, Loader2, CheckCircle, AlertCircle, BookOpen, Users } from "lucide-react";
 import { TranslationSchema } from "../data/translations";
