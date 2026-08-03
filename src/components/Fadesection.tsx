@@ -1,5 +1,4 @@
 import { motion } from "framer-motion";
-
 interface FadeSectionProps {
   children: React.ReactNode;
   delay?: number;

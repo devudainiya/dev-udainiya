@@ -13,14 +13,15 @@ import NotFound from "./pages/NotFound";
 import VimalLanding from "./pages/vimal/VimalLanding";
 import VimalProfile from "./pages/vimal/VimalProfile";
 import VimalCollection from "./pages/vimal/VimalCollection";
-
+import ArticleReader from "./pages/ArticleReader";
 import { TranslationSchema } from "./data/translations";
 
 interface AppRoutesProps {
   t: TranslationSchema;
+  language: "en" | "hi";
+  setLanguage: (lang: "en" | "hi") => void;
 }
-
-export default function AppRoutes({ t }: AppRoutesProps) {
+export default function AppRoutes({ t, language, setLanguage }: AppRoutesProps) {
     const location = useLocation();
   return (
     <AnimatePresence mode="wait">
@@ -48,10 +49,9 @@ export default function AppRoutes({ t }: AppRoutesProps) {
 
       <Route path="/about" element={<About t={t} />} />
 
-      <Route path="/articles" element={<EnglishWriting t={t} />} />
-      {/* NEW — per-article slug route, used for real shareable links + OG previews */}
-      <Route path="/articles/:slug" element={<EnglishWriting t={t} />} />
-
+      <Route path="/articles" element={<EnglishWriting t={t} language={language} setLanguage={setLanguage} />} />
+{/* NEW — per-article slug route, used for real shareable links + OG previews */}
+<Route path="/articles/:slug" element={<ArticleReader t={t} language={language} />} />
       <Route path="/hindi" element={<HindiWriting t={t} />} />
       
       <Route

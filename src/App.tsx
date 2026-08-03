@@ -109,7 +109,7 @@ export default function App() {
                   ease: [0.16, 1, 0.3, 1],
                 }}
               >
-                <AppRoutes t={t} />
+                <AppRoutes t={t} language={language} setLanguage={setLanguage} />
               </motion.div>
             </AnimatePresence>
           </main>

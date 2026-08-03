@@ -3,16 +3,18 @@ import ArticleCard from "../components/ArticleCard";
 import { TranslationSchema } from "../data/translations";
 import { getAllShareableWorks } from "../data/shareRegistry";
 import SubstackEmbed from "../components/SubstackEmbed";
+
 interface EnglishWritingProps {
   t: TranslationSchema;
+  language: "en" | "hi";
+  setLanguage: (lang: "en" | "hi") => void;
 }
 
-export default function EnglishWriting({ t }: EnglishWritingProps) {
+export default function EnglishWriting({ t, language, setLanguage }: EnglishWritingProps) {
   const shareableWorks = getAllShareableWorks();
 
   return (
     <div className="max-w-5xl mx-auto px-4 py-12 space-y-12">
-      {/* Page Header */}
       <div className="text-center space-y-3">
         <span className="text-[10px] md:text-xs font-mono uppercase tracking-widest text-brand-muted-gold">
           Weekly Essays on Statecraft & Realpolitik
@@ -26,25 +28,29 @@ export default function EnglishWriting({ t }: EnglishWritingProps) {
         <div className="w-16 h-[1px] bg-brand-gold/30 mx-auto pt-2"></div>
       </div>
 
-      {/* Articles Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {articles.map((article) => (
           <ArticleCard
             key={article.id}
+            id={article.id}
             title={article.title}
+            titleHi={article.titleHi}
             date={article.date}
             description={article.description}
+            descriptionHi={article.descriptionHi}
             link={article.link}
             category={article.category}
             readLabel={t.readOnExternal}
+            language={language}
+            setLanguage={setLanguage}
+            hasHindiTranslation={Boolean(article.fullTextHi)}
             shareWork={shareableWorks.find(
               (w) => w.collectionPath === "/articles" && w.id === article.id
             )}
           />
         ))}
       </div>
-      {/* Substack Embed */}
-            <SubstackEmbed />
+      <SubstackEmbed />
     </div>
   );
 }
