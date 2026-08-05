@@ -109,6 +109,7 @@ const location = useLocation();
   },
   { path: "/novels", label: t.navNovel },
   { path: "/contact", label: t.navContact },
+  { path: "/app", label: t.navApp },
 ];
 
   const handleNavClick = (path: string) => {

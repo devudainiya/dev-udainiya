@@ -125,4 +125,14 @@ export const STATIC_ROUTES: StaticRouteMeta[] = [
     language: "en",
     keywords: ["contact Dev Udainiya", "hire a developer", "writer contact"],
   },
+  {
+    path: "/app",
+    title: "Get the App — Dev Udainiya",
+    description:
+      "Install this site as an app on Windows, macOS, Linux, Android, and iOS — free, no app store required.",
+    priority: 0.3,
+    changefreq: "yearly",
+    language: "en",
+    keywords: ["install app", "PWA", "download Dev Udainiya", "offline reading"],
+  },
 ];

@@ -15,6 +15,7 @@ import VimalProfile from "./pages/vimal/VimalProfile";
 import VimalCollection from "./pages/vimal/VimalCollection";
 import ArticleReader from "./pages/ArticleReader";
 import { TranslationSchema } from "./data/translations";
+import GetApp from "./pages/GetApp";
 
 interface AppRoutesProps {
   t: TranslationSchema;
@@ -85,7 +86,7 @@ export default function AppRoutes({ t, language, setLanguage }: AppRoutesProps) 
       <Route path="/novels" element={<Novel t={t} />} />
 
       <Route path="/contact" element={<Contact t={t} />} />
-
+<Route path="/app" element={<GetApp t={t} />} />
       {/* Catch-all — must stay last. Any path that doesn't match one of
           the routes above renders NotFound instead of a blank page. */}
       <Route path="*" element={<NotFound />} />

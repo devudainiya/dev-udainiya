@@ -38,10 +38,12 @@ export interface TranslationSchema {
   contactTagline: string;
   contactEmailLabel: string;
   footerRights: string;
+  navApp: string;
 }
 
 export const translations: Record<'en' | 'hi', TranslationSchema> = {
   en: {
+    navApp: "Get App",
     navAbout: "About",
     navWriting: "Writing",
     navHindi: "Hindi (लेखनी)",
@@ -83,6 +85,7 @@ export const translations: Record<'en' | 'hi', TranslationSchema> = {
     footerRights: "All rights reserved."
   },
   hi: {
+    navApp: "ऐप पाएं",
     navAbout: "परिचय",
     navWriting: "लेखन",
     navHindi: "हिंदी लेखनी",
