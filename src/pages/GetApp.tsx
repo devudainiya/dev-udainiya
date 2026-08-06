@@ -34,12 +34,12 @@ export default function GetApp({}: GetAppProps) {
       </div>
     );
   } else {
-    mainAction = (
-      <p className="font-sans text-sm text-brand-text-secondary max-w-md mx-auto">
-        Open this page in Chrome or Edge to install the app. Your current browser doesn't support one-click install.
-      </p>
-    );
-  }
+  mainAction = (
+    <p className="font-sans text-sm text-brand-text-secondary max-w-md mx-auto">
+      Don't see an install button? Check for an install icon in your browser's address bar, or your browser's menu for "Install app" — this may already be installed on this device.
+    </p>
+  );
+}
 
   return (
     <div className="max-w-xl mx-auto px-4 py-16 text-center space-y-8">
