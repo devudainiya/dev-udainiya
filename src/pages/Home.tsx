@@ -3,6 +3,8 @@ import { TranslationSchema } from "../data/translations";
 import { motion } from "framer-motion";
 
 import { HeroSearchBar } from "../components/navigation/archive/Herosearchbar";
+import SplitReveal from "../components/SplitReveal";
+import CursorGlow from "../components/CursorGlow";
 
 
 interface HomeProps {
@@ -38,6 +40,9 @@ export default function Home({ t }: HomeProps) {
           blur-[120px]"
         />
 
+        {/* Soft light that follows a mouse pointer (hidden on touch / reduced motion) */}
+        <CursorGlow />
+
         {/* Corner Decorations */}
         <div className="absolute left-8 top-8 w-14 h-14 border-l border-t border-brand-gold/20"></div>
         <div className="absolute right-8 top-8 w-14 h-14 border-r border-t border-brand-gold/20"></div>
@@ -48,19 +53,16 @@ export default function Home({ t }: HomeProps) {
 
       <div className="relative max-w-2xl mx-auto space-y-8 z-10">
 
-        <motion.h1
-          initial={{ opacity: 0, y: 25 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
+        <SplitReveal
+          as="h1"
+          text={t.homeTitle}
           className="font-serif text-5xl md:text-7xl lg:text-8xl font-medium tracking-wide text-brand-gold drop-shadow-sm"
-        >
-          {t.homeTitle}
-        </motion.h1>
+        />
 
         <motion.p
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ delay: 0.2, duration: 0.8 }}
+          transition={{ delay: 0.9, duration: 0.8 }}
           className="font-mono text-xs md:text-sm tracking-widest text-brand-muted-gold uppercase"
         >
           {t.homeSubtitle}
@@ -69,7 +71,7 @@ export default function Home({ t }: HomeProps) {
         <motion.div
           initial={{ width: 0 }}
           animate={{ width: 80 }}
-          transition={{ delay: 0.3, duration: 1 }}
+          transition={{ delay: 1.1, duration: 1 }}
           className="h-px bg-brand-gold/30 mx-auto"
         />
 
@@ -93,7 +95,7 @@ export default function Home({ t }: HomeProps) {
         <motion.p
           initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.45, duration: 0.8 }}
+          transition={{ delay: 1.3, duration: 0.8 }}
           className="font-sans text-lg md:text-xl text-brand-text-secondary leading-relaxed font-light italic"
         >
           "{t.homeBio}"
@@ -102,7 +104,7 @@ export default function Home({ t }: HomeProps) {
         <motion.div
           initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.6, duration: 0.8 }}
+          transition={{ delay: 1.5, duration: 0.8 }}
           className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-6"
         >
           <button

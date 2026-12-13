@@ -108,13 +108,13 @@ export const STATIC_ROUTES: StaticRouteMeta[] = [
   },
   {
     path: "/novels",
-    title: "Beyond the Line — Upcoming Novel by Dev Udainiya",
+    title: "Novels by Dev Udainiya — Beyond the Line and अपरिभाषित (Aparibhashit)",
     description:
-      "Beyond the Line: The First Step — a literary science fiction novel by Dev Udainiya. Join the waiting list.",
+      "Beyond the Line: The First Step — a literary science fiction novel — and अपरिभाषित (Aparibhashit), a Hindi novel seeking a publisher, both by Dev Udainiya. Read demo chapters and join the waiting list.",
     priority: 0.6,
     changefreq: "monthly",
     language: "en",
-    keywords: ["Beyond the Line", "science fiction novel", "Dev Udainiya novel"],
+    keywords: ["Beyond the Line", "अपरिभाषित", "Aparibhashit", "Hindi novel", "science fiction novel", "Dev Udainiya novel"],
   },
   {
     path: "/contact",
@@ -124,15 +124,5 @@ export const STATIC_ROUTES: StaticRouteMeta[] = [
     changefreq: "yearly",
     language: "en",
     keywords: ["contact Dev Udainiya", "hire a developer", "writer contact"],
-  },
-  {
-    path: "/app",
-    title: "Get the App — Dev Udainiya",
-    description:
-      "Install this site as an app on Windows, macOS, Linux, Android, and iOS — free, no app store required.",
-    priority: 0.3,
-    changefreq: "yearly",
-    language: "en",
-    keywords: ["install app", "PWA", "download Dev Udainiya", "offline reading"],
   },
 ];

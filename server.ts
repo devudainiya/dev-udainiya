@@ -5,6 +5,7 @@ import { exec } from "child_process";
 import { createServer as createViteServer } from "vite";
 import net from "net";
 import { buildSitemapXml } from "./src/lib/seo/sitemap";
+import { buildRssXml } from "./src/lib/seo/rss";
 import { injectPageMeta, isAssetOrApiRequest } from "./src/lib/seo/injectMeta";
 
 function openBrowser(url: string) {
@@ -58,6 +59,12 @@ async function startServer() {
   // depend on Vite or the dist build.
   app.get("/sitemap.xml", (_req, res) => {
     res.set("Content-Type", "application/xml").send(buildSitemapXml());
+  });
+
+  // rss.xml — the writing feed, built from the same share registry as the
+  // sitemap, so every new poem/story/article appears in it automatically.
+  app.get("/rss.xml", (_req, res) => {
+    res.set("Content-Type", "application/rss+xml; charset=utf-8").send(buildRssXml());
   });
 
   // Integrate Vite or Serve Static Production assets

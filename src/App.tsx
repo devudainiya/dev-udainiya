@@ -7,22 +7,40 @@ import Loader from "./components/Loader";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useLocation } from "react-router-dom";
 import { usePageMeta } from "./hooks/usePageMeta";
+import ScrollProgress from "./components/ScrollProgress";
+import { DURATION, EASE } from "./lib/motion";
+
+// The loader plays once per browser session, not on every page load.
+const LOADER_KEY = "du-loader-seen";
+function hasSeenLoader(): boolean {
+  try {
+    return sessionStorage.getItem(LOADER_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
+function markLoaderSeen() {
+  try {
+    sessionStorage.setItem(LOADER_KEY, "1");
+  } catch {
+    /* private mode: loader simply plays again next time */
+  }
+}
 
 export default function App() {
   const prefersReducedMotion = useReducedMotion();
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(() => !hasSeenLoader());
 
   useEffect(() => {
-    // Shortened from 2200ms — this gate was blocking first paint entirely
-    // and was the single largest contributor to LCP in Lighthouse. 1300ms
-    // still lets the full name/tagline/bar sequence in Loader.tsx play out
-    // (now tuned to finish just before this fires) without holding the
-    // real page hostage for over two seconds.
+    if (!loading) return;
+    // 1300ms lets the name/tagline/bar sequence in Loader.tsx finish.
     const timer = setTimeout(() => {
+      markLoaderSeen();
       setLoading(false);
     }, 1300);
 
     return () => clearTimeout(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const [language, setLanguage] = useState<"en" | "hi">("en");
@@ -31,13 +49,6 @@ export default function App() {
   const t = useMemo(() => translations[language], [language]);
   const location = useLocation();
   usePageMeta(location.pathname);
-  useEffect(() => {
-    window.scrollTo({
-      top: 0,
-      behavior: prefersReducedMotion ? "auto" : "smooth",
-    });
-  }, [location.pathname, prefersReducedMotion]);
-
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", theme);
   }, [theme]);
@@ -66,6 +77,8 @@ export default function App() {
             Skip to content
           </a>
 
+          <ScrollProgress />
+
           <>
             {/* Paper Texture */}
             <div
@@ -89,27 +102,36 @@ export default function App() {
           />
 
           <main id="main-content" className="flex-grow pt-24 pb-12 overflow-x-hidden">
-            <AnimatePresence mode="wait">
+            {/* The ONE page transition. `location` is passed down as a prop so
+                the outgoing page keeps showing itself while it fades out
+                (reading the live location inside would swap it mid-exit). */}
+            <AnimatePresence
+              mode="wait"
+              onExitComplete={() => window.scrollTo({ top: 0, behavior: "instant" })}
+            >
               <motion.div
                 key={location.pathname}
-                initial={{
-                  opacity: 0,
-                  y: 32,
-                }}
+                initial={{ opacity: 0, y: prefersReducedMotion ? 0 : 24 }}
                 animate={{
                   opacity: 1,
                   y: 0,
+                  transition: {
+                    duration: prefersReducedMotion ? 0.2 : DURATION.base,
+                    ease: EASE,
+                  },
                 }}
                 exit={{
                   opacity: 0,
-                  y: -14,
-                }}
-                transition={{
-                  duration: prefersReducedMotion ? 0.2 : 0.75,
-                  ease: [0.16, 1, 0.3, 1],
+                  y: prefersReducedMotion ? 0 : -10,
+                  transition: { duration: prefersReducedMotion ? 0.12 : 0.3, ease: EASE },
                 }}
               >
-                <AppRoutes t={t} language={language} setLanguage={setLanguage} />
+                <AppRoutes
+                  t={t}
+                  language={language}
+                  setLanguage={setLanguage}
+                  location={location}
+                />
               </motion.div>
             </AnimatePresence>
           </main>

@@ -1,14 +1,24 @@
 import FadeSection from "../components/Fadesection";
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef, useCallback } from "react";
 import { Mail, Loader2, CheckCircle, AlertCircle, BookOpen, Users } from "lucide-react";
 import { TranslationSchema } from "../data/translations";
 import { supabase, supabaseConfigError } from "../lib/supabase";
+import { motion, useReducedMotion } from "framer-motion";
+import ScrollLine from "../components/ScrollLine";
+import DemoChapterReader from "../components/DemoChapterReader";
+import { aparibhashit, DemoChapter } from "../data/novels";
 
 interface NovelProps {
   t: TranslationSchema;
+  language?: "en" | "hi";
 }
 
-export default function Novel({ t }: NovelProps) {
+export default function Novel({ t, language = "en" }: NovelProps) {
+  const pageRef = useRef<HTMLDivElement>(null);
+  const reduceMotion = useReducedMotion();
+  const [openChapter, setOpenChapter] = useState<DemoChapter | null>(null);
+  const closeChapter = useCallback(() => setOpenChapter(null), []);
+  const hindi = aparibhashit;
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [feedbackMsg, setFeedbackMsg] = useState("");
@@ -110,7 +120,8 @@ export default function Novel({ t }: NovelProps) {
   ];
 
   return (
-    <div className="max-w-4xl mx-auto px-4 py-12 space-y-16">
+    <div ref={pageRef} className="relative max-w-4xl mx-auto px-4 py-12 space-y-16">
+      <ScrollLine targetRef={pageRef} />
       <FadeSection>
       {/* Novel Visual Header */}
       <div className="relative rounded-xl border border-brand-gold/20 bg-brand-card p-8 md:p-12 shadow-2xl overflow-hidden flex flex-col md:flex-row gap-8 items-center">
@@ -202,6 +213,107 @@ export default function Novel({ t }: NovelProps) {
       </div>
       </FadeSection>
  
+      {/* ───────── Second novel: अपरिभाषित (all text lives in data/novels.ts) ───────── */}
+      <FadeSection>
+        <div className="relative rounded-xl border border-brand-gold/20 bg-brand-card p-8 md:p-12 shadow-2xl overflow-hidden flex flex-col md:flex-row gap-8 items-center">
+          <div className="absolute -bottom-20 -right-20 w-52 h-52 bg-brand-gold/5 rounded-full blur-3xl"></div>
+
+          {/* Cover */}
+          <motion.div
+            whileHover={reduceMotion ? undefined : { y: -6, rotate: -1 }}
+            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+            className="w-48 h-72 bg-brand-bg border-2 border-brand-gold rounded-md shadow-2xl flex flex-col justify-between p-4 flex-shrink-0 relative overflow-hidden"
+          >
+            <div className="absolute inset-2 border border-brand-gold/20"></div>
+            <div className="text-center z-10 pt-4">
+              <span className="font-mono text-[8px] tracking-widest text-brand-muted-gold uppercase block mb-1">
+                DEV UDAINIYA
+              </span>
+              <div className="h-[1px] w-8 bg-brand-gold/30 mx-auto mb-6"></div>
+              <p
+                lang="hi"
+                className="text-3xl leading-tight font-bold text-brand-text"
+                style={{ fontFamily: '"Tiro Devanagari Hindi", "Noto Serif Devanagari", "Mukta", "Nirmala UI", serif' }}
+              >
+                {hindi.titleHi}
+              </p>
+            </div>
+            <div className="text-center z-10 pb-4">
+              <span className="font-sans text-[8px] text-brand-text-muted block mt-1">
+                {hindi.coverGenre[language]}
+              </span>
+            </div>
+          </motion.div>
+
+          {/* Details */}
+          <div className="space-y-4 flex-grow">
+            <span className="text-[10px] font-mono uppercase tracking-widest text-brand-muted-gold">
+              {hindi.tag[language]}
+            </span>
+            <h2
+              lang="hi"
+              className="text-3xl md:text-4xl lg:text-5xl font-bold text-brand-gold"
+              style={{ fontFamily: '"Tiro Devanagari Hindi", "Noto Serif Devanagari", "Mukta", "Nirmala UI", serif' }}
+            >
+              {hindi.titleHi}
+            </h2>
+            <p className="font-serif text-base md:text-lg text-brand-text font-medium italic tracking-wide">
+              {hindi.titleEn}
+            </p>
+            <p className="font-sans text-sm text-brand-text-secondary leading-relaxed font-light">
+              {hindi.description[language]}
+            </p>
+            <div className="flex justify-between items-center text-xs font-mono pt-2">
+              <span className="text-brand-text-secondary">{hindi.statusLabel[language]}:</span>
+              <span className="text-brand-gold font-semibold">{hindi.status[language]}</span>
+            </div>
+          </div>
+        </div>
+      </FadeSection>
+
+      <FadeSection>
+        <div className="bg-brand-card/50 border border-brand-gold/10 rounded-lg p-6 md:p-8 space-y-6">
+          <h2 className="font-serif text-xl font-semibold tracking-wide text-brand-text flex items-center gap-2">
+            <BookOpen className="w-5 h-5 text-brand-gold" />
+            <span>{hindi.demoHeading[language]}</span>
+          </h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {hindi.demoChapters.map((ch) => {
+              const ready = ch.text.trim().length > 0;
+              return (
+                <button
+                  key={ch.id}
+                  type="button"
+                  disabled={!ready}
+                  aria-haspopup="dialog"
+                  onClick={() => setOpenChapter(ch)}
+                  className="text-left bg-brand-bg/50 border border-brand-gold/10 rounded p-4 flex items-center justify-between text-xs font-mono transition-all duration-500 enabled:hover:border-brand-gold/50 enabled:hover:-translate-y-0.5 disabled:opacity-60 disabled:cursor-not-allowed"
+                >
+                  <span className="space-y-1">
+                    <span className="text-brand-muted-gold block">{ch.label[language]}</span>
+                    {ch.title && (
+                      <span lang="hi" className="text-brand-text text-sm font-light block">
+                        {ch.title}
+                      </span>
+                    )}
+                  </span>
+                  <span className="px-2 py-0.5 rounded text-[10px] font-semibold border border-brand-gold/30 text-brand-gold">
+                    {ready ? (language === "hi" ? "पढ़ें" : "Read") : language === "hi" ? "जल्द आ रहा है" : "Coming soon"}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      </FadeSection>
+
+      <DemoChapterReader
+        chapter={openChapter}
+        language={language}
+        bookTitle={hindi.titleHi}
+        onClose={closeChapter}
+      />
+
       {/* Newsletter Signup Form */}
       <div className="bg-brand-card border border-brand-gold/30 rounded-xl p-6 md:p-10 space-y-6 max-w-2xl mx-auto shadow-xl text-center">
         <Mail className="w-8 h-8 text-brand-gold mx-auto" />
@@ -211,7 +323,7 @@ export default function Novel({ t }: NovelProps) {
             {t.novelSignupTitle}
           </h2>
           <p className="font-sans text-xs md:text-sm text-brand-text-secondary font-light">
-            Stay updated with Dev's writing progress, character blueprints, and launch dates.
+            Stay updated with Dev's writing progress and launch dates for both novels.
           </p>
         </div>
 

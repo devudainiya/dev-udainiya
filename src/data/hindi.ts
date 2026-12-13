@@ -5,16 +5,21 @@ export interface HindiPiece {
   category: 'story' | 'poem';
   description: string;
   fullText: string;
-  /** URL-safe slug used for this piece's shareable link, e.g. "nadi-kinare" */
   slug?: string;
+  /** Only "published" pieces appear in the RSS feed (and should be the only
+      ones your listing pages render, too, once that gets addressed). */
+  status: 'draft' | 'published';
+  /** ISO date, e.g. "2026-06-01" — required for anything marked published. */
+  datePublished?: string;
 }
-
 export const hindiPieces: HindiPiece[] = [
   {
     id: "h1",
     title: "अपरिभाषित ",
     transliteration: "Aparibhasit",
     category: "story",
+        status: "draft",
+    datePublished: "2026-06-01", // ← replace with the actual date you wrote/posted this
     description: "Coming Soon",
     fullText: "Coming Soon",
     slug: "Aparibhasit"
@@ -24,6 +29,8 @@ export const hindiPieces: HindiPiece[] = [
     title: "....",
     transliteration: "...",
     category: "story",
+    status: "draft",
+    datePublished: "2026-06-01",
     description: ".......",
     fullText: "......",
     slug: "...."
@@ -33,6 +40,8 @@ export const hindiPieces: HindiPiece[] = [
     title: "रचनाओं का संगम (भाग 1)",
     transliteration: "Rachnao Ka Sangam (Part 1)",
     category: "poem",
+    status: "published",
+    datePublished: "2026-06-01", // ← replace with the actual date you wrote/posted this,
     description: "एक ऐसी कविता जो कविता की परिभाषा से शुरू होकर हिंदी साहित्य की महानता तक की यात्रा करती है — गीता, रामचरितमानस, वेद और रामायण के ज़रिए भारतीय संस्कृति और ज्ञान-परंपरा को श्रद्धांजलि। शब्दों से परे, भावों की गहराई और अपनी माटी के प्रति गर्व की भावना को समर्पित एक रचना।",
     fullText: `कविता शब्द नहीं, भावों की बाहक है।
 शब्दों के रूप में खुशी, क्रोध, दुख, शांति के संग्राहक है।
@@ -77,6 +86,8 @@ export const hindiPieces: HindiPiece[] = [
     category: "poem",
     description: "Coming Soon ",
     fullText: " Coming Soon",
+        status: "draft",
+    datePublished: "2026-06-01", // ← replace with the actual date you wrote/posted this
     slug: "Rachnao Ka Sangam (Part 2)"
   }
 ];

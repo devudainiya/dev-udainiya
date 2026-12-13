@@ -1,6 +1,5 @@
 import { Routes, Route } from "react-router-dom";
-import { AnimatePresence, motion } from "framer-motion";
-import { useLocation } from "react-router-dom";
+import type { Location } from "react-router-dom";
 import Home from "./pages/Home";
 import About from "./pages/About";
 import EnglishWriting from "./pages/EnglishWriting";
@@ -15,36 +14,16 @@ import VimalProfile from "./pages/vimal/VimalProfile";
 import VimalCollection from "./pages/vimal/VimalCollection";
 import ArticleReader from "./pages/ArticleReader";
 import { TranslationSchema } from "./data/translations";
-import GetApp from "./pages/GetApp";
 
 interface AppRoutesProps {
   t: TranslationSchema;
   language: "en" | "hi";
   setLanguage: (lang: "en" | "hi") => void;
+  /** Passed down by App so the page transition can freeze it during exit. */
+  location: Location;
 }
-export default function AppRoutes({ t, language, setLanguage }: AppRoutesProps) {
-    const location = useLocation();
+export default function AppRoutes({ t, language, setLanguage, location }: AppRoutesProps) {
   return (
-    <AnimatePresence mode="wait">
-  <motion.div
-    key={location.pathname}
-    initial={{
-      opacity: 0,
-      y: 20,
-    }}
-    animate={{
-      opacity: 1,
-      y: 0,
-    }}
-    exit={{
-      opacity: 0,
-      y: -20,
-    }}
-    transition={{
-      duration: 0.55,
-      ease: [0.22, 1, 0.36, 1],
-    }}
-  >
     <Routes location={location}>
       <Route path="/" element={<Home t={t} />} />
 
@@ -83,15 +62,13 @@ export default function AppRoutes({ t, language, setLanguage }: AppRoutesProps) 
       {/* NEW — per-poem slug route, deep-links straight into the reader */}
       <Route path="/hindi/poetry/:slug" element={<HindiPoetry t={t} />} />
 
-      <Route path="/novels" element={<Novel t={t} />} />
+      <Route path="/novels" element={<Novel t={t} language={language} />} />
 
       <Route path="/contact" element={<Contact t={t} />} />
-<Route path="/app" element={<GetApp t={t} />} />
+
       {/* Catch-all — must stay last. Any path that doesn't match one of
           the routes above renders NotFound instead of a blank page. */}
       <Route path="*" element={<NotFound />} />
         </Routes>
-  </motion.div>
-</AnimatePresence>
   );
 }

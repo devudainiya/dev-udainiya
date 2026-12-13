@@ -1,5 +1,5 @@
 import { resolvePageMeta } from "./resolveMeta";
-import { SITE_NAME } from "../share/shareContent";
+import { SITE_NAME, SITE_URL } from "../share/shareContent";
 
 /**
  * Shared between server.ts (Node, used on Render/Railway/a VPS/local dev)
@@ -46,6 +46,7 @@ export function injectPageMeta(html: string, pathname: string, canonicalUrl: str
     <meta name="author" content="${author}" />
     <meta name="robots" content="${robotsContent}" />
     <link rel="canonical" href="${canonicalUrl}" />
+    <link rel="alternate" type="application/rss+xml" title="${escapeHtml(SITE_NAME)}" href="${SITE_URL}/rss.xml" />
     <meta property="og:type" content="${meta.ogType}" />
     <meta property="og:title" content="${title}" />
     <meta property="og:description" content="${description}" />

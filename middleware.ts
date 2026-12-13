@@ -1,5 +1,6 @@
 import { injectPageMeta, isAssetOrApiRequest } from "./src/lib/seo/injectMeta";
 import { buildSitemapXml } from "./src/lib/seo/sitemap";
+import { buildRssXml } from "./src/lib/seo/rss";
 
 /**
  * Vercel deploys your site as static files (from `dist/`, per vercel.json)
@@ -35,6 +36,19 @@ export default async function middleware(request: Request) {
       });
     } catch (error) {
       console.error("middleware sitemap generation failed:", error);
+      return new Response("", { status: 500 });
+    }
+  }
+
+  // Live RSS feed, same pattern as the sitemap: generated per request from
+  // the share registry, with its own try/catch so it can never affect pages.
+  if (pathname === "/rss.xml") {
+    try {
+      return new Response(buildRssXml(), {
+        headers: { "content-type": "application/rss+xml; charset=utf-8" },
+      });
+    } catch (error) {
+      console.error("middleware rss generation failed:", error);
       return new Response("", { status: 500 });
     }
   }

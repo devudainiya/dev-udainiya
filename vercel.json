@@ -3,6 +3,6 @@
   "buildCommand": "vite build",
   "outputDirectory": "dist",
   "rewrites": [
-    { "source": "/((?!sitemap.xml).*)", "destination": "/index.html" }
+    { "source": "/((?!sitemap.xml|rss.xml).*)", "destination": "/index.html" }
   ]
 }
