@@ -1,4 +1,5 @@
 export interface TranslationSchema {
+  langCode: "en" | "hi";
   navAbout: string;
   navWriting: string;
   navHindi: string;
@@ -43,6 +44,7 @@ export interface TranslationSchema {
 
 export const translations: Record<'en' | 'hi', TranslationSchema> = {
   en: {
+    langCode: "en",
     navApp: "Get App",
     navAbout: "About",
     navWriting: "Writing",
@@ -85,6 +87,7 @@ export const translations: Record<'en' | 'hi', TranslationSchema> = {
     footerRights: "All rights reserved."
   },
   hi: {
+    langCode: "hi",
     navApp: "ऐप पाएं",
     navAbout: "परिचय",
     navWriting: "लेखन",

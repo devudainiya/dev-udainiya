@@ -82,6 +82,239 @@ timeline: [
     // }
   ],
 
+  // Bilingual author profile (Jivan Parichaya) — transcribed from the author's
+  // handwritten life sketch and corrected by the family. Rendered by
+  // src/pages/vimal/VimalProfile.tsx according to the active language.
+  profile: {
+    en: {
+      title: "Life Sketch",
+      subtitle: "Jivan Parichaya",
+      facts: [
+        { label: "Name", value: "Baijnath Prasad Udainiya 'Vimal'" },
+        { label: "Son of", value: "Shri Raghunath Prasad Udainiya" },
+        { label: "Residence", value: "Village & Post Udgawan, District Shivpuri (M.P.)" },
+        { label: "Education", value: "M.A., B.T., Sahitya Ratna" },
+        { label: "Honorary titles", value: "Sahityalankar, Kavyaratna, Sahitya-Saurabh, Manas-Vyas" },
+        { label: "Profession", value: "Senior teacher, Higher Secondary School, Education Department, Government of Madhya Pradesh" },
+        { label: "Date of birth", value: "15 December 1939" },
+        { label: "Literary service began", value: "1965" },
+        { label: "Poetic genre", value: "Poetry of national and social awareness; also essays, stories and more" },
+      ],
+      sections: [
+        {
+          heading: "Broadcasts",
+          items: ["BBC London, and All India Radio Bhopal and Gwalior"],
+        },
+        {
+          heading: "Publications",
+          intro: "Published in newspapers, magazines, anthologies and reference works across the country, and presented at All-India Kavi Sammelans. Some of the titles are listed below.",
+          items: [],
+        },
+        {
+          heading: "Anthologies",
+          items: [
+            "Chune Huye Muktak aur Kundaliyan (Indore)",
+            "Swar-Naukayen (Gwalior)",
+            "Swar-Gunjan (Jabalpur)",
+            "Sammanit Kavi (Jabalpur, Garha)",
+            "Mahakte Phool (Jhansi)",
+            "Lok-Sangam (District Jalaun, U.P.)",
+            "Deepon ka Sargam",
+            "Asha-Abhilash",
+            "Datia Kavya-Dhara (Datia)",
+            "Rashtrakavi Maithilisharan Gupt evam Suri Ajmeri Smriti-Granth (Chirgaon)",
+            "Indira Kavya Shatak and Indira Kavya-Dashak (Delhi)",
+            "Kaanch ke Tukde, a review (Delhi)",
+            "Bharatiya Lekhak Kosh (Agra)",
+          ],
+        },
+        {
+          heading: "Monthly magazines",
+          intro: "Regular writing for 15 years in Manas-Chatushshati and Shiksha-Darshan.",
+          items: [
+            "Manas-Chatushshati (Delhi)",
+            "Sarvahitkari (Dehradun)",
+            "Shiksha-Darshan (Gwalior)",
+            "Gayatri",
+            "Ingit (Gwalior)",
+            "Paropkari (Ajmer)",
+            "Shiksha-Pradeep and Adarsh-Parivar (Bhopal)",
+          ],
+        },
+        {
+          heading: "Weekly papers",
+          items: [
+            "Parvat ki Goonj (Shimla)",
+            "Kisan-Sandesh (Kota, Rajasthan)",
+            "Nagar-Sainik and Veer Majdoor (Morena)",
+            "Jaglila",
+            "Panchmat",
+            "Phadakti Duniya (Gwalior)",
+            "Bahumat",
+            "Bharti (Jhansi)",
+          ],
+        },
+        {
+          heading: "Daily newspapers",
+          items: [
+            "Ujala (Agra)",
+            "Jagran",
+            "Bhaskar",
+            "Madhyadesh",
+            "Manav-Martand (Jhansi)",
+            "Niranjan",
+            "Aacharan",
+            "Bhaskar (Gwalior)",
+          ],
+        },
+        {
+          heading: "Poetry collections",
+          items: [
+            "Bapu-Vani (khand-kavya), unpublished",
+            "Adarsh Sati Maa Bhagwati Madalsa (the ideal Indian woman)",
+            "Bhagwan Amitabhdev (the life of Lord Buddha in verse)",
+            "Sankshipt Bundeli Shabd-Kosh (incomplete)",
+            "Manas Sukti Pachasa",
+          ],
+        },
+        {
+          heading: "Other writing",
+          items: ["A large body of miscellaneous writing, and substantial work in the Bundeli language."],
+        },
+        {
+          heading: "Memberships",
+          items: [
+            "Hindi Sahitya Sangh (Gwalior)",
+            "Dalit Sahitya Akademi (Bhopal)",
+            "Akhil Bharatiya Sahityakar Sangh (Dhamnaudh, Bijnor)",
+            "M.P. Sahitya Sammelan",
+          ],
+        },
+      ],
+      aboutHimself: {
+        heading: "In his own words",
+        lines: [
+          "I am not merely a lover of nature, nor a follower of the ancient ways.",
+          "Nor am I ashamed of modernity, nor do I ever forget the eternal.",
+        ],
+      },
+    },
+
+    hi: {
+      title: "जीवन-परिचय",
+      subtitle: "Jivan Parichaya",
+      facts: [
+        { label: "नाम", value: "बैजनाथ प्रसाद उदैनियाँ 'विमल'" },
+        { label: "आत्मज", value: "श्री रघुनाथ प्रसाद जी उदैनियाँ" },
+        { label: "निवास स्थान", value: "ग्राम-पो. उदगवाँ, जिला शिवपुरी (म.प्र.)" },
+        { label: "शिक्षा", value: "एम.ए., बी.टी., साहित्यरत्न" },
+        { label: "सम्मानोपाधियाँ", value: "साहित्यालंकार, काव्यरत्न, साहित्य-सौरभ, मानस-व्यास" },
+        { label: "व्यवसाय", value: "उच्चश्रेणी शिक्षक, उ.मा.वि., शिक्षा विभाग, म.प्र. शासन" },
+        { label: "जन्म-तिथि", value: "१५ दिसम्बर १९३९ ई." },
+        { label: "साहित्य सेवा प्रारम्भ", value: "१९६५" },
+        { label: "काव्य-विधा", value: "राष्ट्रीय, सामाजिक चेतना सम्बन्धी काव्य विशेष। अतिरिक्त निबन्ध, कहानी आदि।" },
+      ],
+      sections: [
+        {
+          heading: "प्रसारण",
+          items: ["बी.बी.सी. लंदन एवं भोपाल-ग्वालियर आकाशवाणी"],
+        },
+        {
+          heading: "प्रकाशन",
+          intro: "देश-प्रदेश की विभिन्न पत्र-पत्रिकाओं, संकलनों एवं परिचय ग्रंथों में तथा अखिल भारतीय कवि-सम्मेलन। कतिपय प्रकाशनों के नाम निम्नवत हैं:",
+          items: [],
+        },
+        {
+          heading: "संकलन",
+          items: [
+            "चुने हुये मुक्तक और कुण्डलियां (इन्दौर)",
+            "स्वर-नौकायें (ग्वालियर)",
+            "स्वर-गुंजन (जबलपुर)",
+            "सम्मानित कवि (जबलपुर, गढ़ा)",
+            "महकते फूल (झाँसी)",
+            "लोक-संगम (जिला जालौन, उ.प्र.)",
+            "दीपों का सरगम",
+            "आशा-अभिलाष",
+            "दतिया काव्य-धारा (दतिया)",
+            "राष्ट्रकवि मैथिलीशरण गुप्त एवं सुरी अजमेरी स्मृति-ग्रंथ (चिरगाँव)",
+            "इन्दिरा काव्य शतक एवं इन्दिरा काव्य-दशक (दिल्ली)",
+            "काँच के टुकड़े (समीक्षा) (दिल्ली)",
+            "भारतीय लेखक कोश (आगरा)",
+          ],
+        },
+        {
+          heading: "मासिक पत्रिकाएँ",
+          intro: "मानस-चतुःशती और शिक्षा-दर्शन में १५ वर्ष तक नियमित लेखन।",
+          items: [
+            "मानस-चतुःशती (दिल्ली)",
+            "सर्वहितकारी (देहरादून)",
+            "शिक्षा-दर्शन (ग्वालियर)",
+            "गायत्री",
+            "इंगित (ग्वालियर)",
+            "परोपकारी (अजमेर)",
+            "शिक्षा-प्रदीप और आदर्श-परिवार (भोपाल)",
+          ],
+        },
+        {
+          heading: "साप्ताहिक पत्र",
+          items: [
+            "पर्वत की गूँज (शिमला)",
+            "किसान-सन्देश (कोटा, राजस्थान)",
+            "नगर-सैनिक और वीर मजदूर (मुरैना)",
+            "जगलीला",
+            "पंचमत",
+            "फड़कती दुनियाँ (ग्वालियर)",
+            "बहुमत",
+            "भारती (झाँसी)",
+          ],
+        },
+        {
+          heading: "दैनिक पत्र",
+          items: [
+            "उजाला (आगरा)",
+            "जागरण",
+            "भास्कर",
+            "मध्यदेश",
+            "मानव-मार्तण्ड (झाँसी)",
+            "निरंजन",
+            "आचरण",
+            "भास्कर (ग्वालियर)",
+          ],
+        },
+        {
+          heading: "काव्य-संग्रह",
+          items: [
+            "बापू-वाणी (खण्ड काव्य), अप्रकाशित",
+            "आदर्श सती माँ भगवती मदालसा (आदर्श भारतीय देवी)",
+            "भगवान अमिताभदेव (भगवान बुद्ध का काव्यमय जीवन-वृत्त)",
+            "संक्षिप्त बुन्देली शब्द-कोश (अपूर्ण)",
+            "मानस सूक्ति पचासा",
+          ],
+        },
+        {
+          heading: "अन्य साहित्य",
+          items: ["इनके अतिरिक्त प्रचुर स्फुट साहित्य, बुन्देली भाषा में पर्याप्त सृजन।"],
+        },
+        {
+          heading: "सदस्य",
+          items: [
+            "हिन्दी साहित्य संघ (ग्वालियर)",
+            "दलित साहित्य अकादमी (भोपाल)",
+            "अखिल भारतीय साहित्यकार संघ (धामनौद, बिजनौर)",
+            "म.प्र. साहित्य सम्मेलन",
+          ],
+        },
+      ],
+      aboutHimself: {
+        heading: "अपने विषय में",
+        lines: [
+          "नहीं प्रकृतिवादी मैं केवल, न ही उपमा पुरातनवादी।",
+          "नहीं आधुनिकता से ब्रीड़ा-ग्रस्त, नहीं भूलता कभी अनादि॥",
+        ],
+      },
+    },
+  },
+
   works: [
   {
     // NOTE: id changed from "poem-1" -> "poem-nadi-kinare".
