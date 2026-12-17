@@ -25,7 +25,7 @@ interface AppRoutesProps {
 export default function AppRoutes({ t, language, setLanguage, location }: AppRoutesProps) {
   return (
     <Routes location={location}>
-      <Route path="/" element={<Home t={t} />} />
+      <Route path="/" element={<Home t={t} language={language} />} />
 
       <Route path="/about" element={<About t={t} />} />
 

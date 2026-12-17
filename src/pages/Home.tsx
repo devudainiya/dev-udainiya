@@ -1,21 +1,54 @@
+import { useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import { TranslationSchema } from "../data/translations";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 
 import { HeroSearchBar } from "../components/navigation/archive/Herosearchbar";
 import SplitReveal from "../components/SplitReveal";
 import CursorGlow from "../components/CursorGlow";
+import FadeSection from "../components/Fadesection";
+import ScrollCue from "../components/home/ScrollCue";
+import PhraseScene, { PhraseLink } from "../components/home/PhraseScene";
+import LatestWork from "../components/home/LatestWork";
+import NovelShelf from "../components/home/NovelShelf";
+import ExploreRows from "../components/home/ExploreRows";
+import { homeCopy } from "../data/homeCopy";
 
 
 interface HomeProps {
   t: TranslationSchema;
+  language?: "en" | "hi";
 }
 
-export default function Home({ t }: HomeProps) {
-    const navigate = useNavigate();
-  return (
-    <div className="relative flex flex-col items-center justify-center min-h-[70vh] px-4 text-center overflow-hidden">
+export default function Home({ t, language = "en" }: HomeProps) {
+  const navigate = useNavigate();
+  const reduce = useReducedMotion();
 
+  // The hero drifts up and softens as you scroll away from it.
+  const heroRef = useRef<HTMLElement>(null);
+  const { scrollYProgress: heroProgress } = useScroll({
+    target: heroRef,
+    offset: ["start start", "end start"],
+  });
+  const heroY = useTransform(heroProgress, [0, 1], [0, -70]);
+  const heroFade = useTransform(heroProgress, [0, 0.75, 1], [1, 0.15, 0.15]);
+
+  // The bio ("I write stories. I study power. I build systems.") is walked
+  // through one sentence at a time in the pinned scene below the hero.
+  const phrases = (t.homeBio.match(/[^.।!?]+[.।!?]?/g) ?? []).map((p) => p.trim()).filter(Boolean);
+  // ✏️ Where each sentence leads, by position: 1st → Novel, 2nd → Writing, 3rd → About.
+  const phraseLinks: PhraseLink[] = [
+    { to: "/novels", label: t.navNovel },
+    { to: "/articles", label: t.navWriting },
+    { to: "/about", label: t.navAbout },
+  ];
+
+  return (
+    <div className="relative">
+    <section
+      ref={heroRef}
+      className="relative flex flex-col items-center justify-center min-h-[calc(100svh-6rem)] px-4 text-center overflow-hidden"
+    >
       {/* Premium Background */}
       <div className="absolute inset-0 -z-10">
 
@@ -51,7 +84,10 @@ export default function Home({ t }: HomeProps) {
 
       </div>
 
-      <div className="relative max-w-2xl mx-auto space-y-8 z-10">
+      <motion.div
+        style={reduce ? undefined : { y: heroY, opacity: heroFade }}
+        className="relative max-w-2xl mx-auto space-y-8 z-10"
+      >
 
         <SplitReveal
           as="h1"
@@ -122,8 +158,34 @@ export default function Home({ t }: HomeProps) {
           </button>
         </motion.div>
 
-      </div>
+      </motion.div>
 
+      <ScrollCue language={language} />
+    </section>
+
+    <PhraseScene phrases={phrases} links={phraseLinks} language={language} />
+    <LatestWork language={language} />
+    <NovelShelf t={t} language={language} />
+    <ExploreRows t={t} language={language} />
+
+    <section className="max-w-3xl mx-auto px-4 py-28 text-center space-y-10">
+      <FadeSection>
+        <p
+          className="font-serif text-3xl md:text-5xl text-brand-gold leading-snug"
+          style={language === "hi" ? { lineHeight: 1.5 } : undefined}
+        >
+          {homeCopy.closingLine[language]}
+        </p>
+      </FadeSection>
+      <FadeSection delay={0.15}>
+        <button
+          onClick={() => navigate("/contact")}
+          className="px-10 py-3.5 bg-brand-gold text-brand-on-gold font-sans font-semibold tracking-wider text-xs uppercase rounded transition-all duration-500 hover:scale-105"
+        >
+          {t.navContact}
+        </button>
+      </FadeSection>
+    </section>
     </div>
   );
 }

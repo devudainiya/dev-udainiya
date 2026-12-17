@@ -101,7 +101,7 @@ export default function App() {
             t={t}
           />
 
-          <main id="main-content" className="flex-grow pt-24 pb-12 overflow-x-hidden">
+          <main id="main-content" className="flex-grow pt-24 pb-12 overflow-x-clip">
             {/* The ONE page transition. `location` is passed down as a prop so
                 the outgoing page keeps showing itself while it fades out
                 (reading the live location inside would swap it mid-exit). */}
