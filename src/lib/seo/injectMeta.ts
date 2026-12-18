@@ -47,6 +47,7 @@ export function injectPageMeta(html: string, pathname: string, canonicalUrl: str
     <meta name="robots" content="${robotsContent}" />
     <link rel="canonical" href="${canonicalUrl}" />
     <link rel="alternate" type="application/rss+xml" title="${escapeHtml(SITE_NAME)}" href="${SITE_URL}/rss.xml" />
+    <link rel="alternate" type="application/rss+xml" title="लेखनी — हिंदी रचनाएँ" href="${SITE_URL}/feed.xml" />
     <meta property="og:type" content="${meta.ogType}" />
     <meta property="og:title" content="${title}" />
     <meta property="og:description" content="${description}" />

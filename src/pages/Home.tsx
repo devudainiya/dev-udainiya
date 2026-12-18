@@ -6,9 +6,10 @@ import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion
 import { HeroSearchBar } from "../components/navigation/archive/Herosearchbar";
 import SplitReveal from "../components/SplitReveal";
 import CursorGlow from "../components/CursorGlow";
+import FibreField from "../components/FibreField";
+import FeedRevealSection from "../components/FeedRevealSection";
 import FadeSection from "../components/Fadesection";
 import ScrollCue from "../components/home/ScrollCue";
-import PhraseScene, { PhraseLink } from "../components/home/PhraseScene";
 import LatestWork from "../components/home/LatestWork";
 import NovelShelf from "../components/home/NovelShelf";
 import ExploreRows from "../components/home/ExploreRows";
@@ -32,16 +33,6 @@ export default function Home({ t, language = "en" }: HomeProps) {
   });
   const heroY = useTransform(heroProgress, [0, 1], [0, -70]);
   const heroFade = useTransform(heroProgress, [0, 0.75, 1], [1, 0.15, 0.15]);
-
-  // The bio ("I write stories. I study power. I build systems.") is walked
-  // through one sentence at a time in the pinned scene below the hero.
-  const phrases = (t.homeBio.match(/[^.।!?]+[.।!?]?/g) ?? []).map((p) => p.trim()).filter(Boolean);
-  // ✏️ Where each sentence leads, by position: 1st → Novel, 2nd → Writing, 3rd → About.
-  const phraseLinks: PhraseLink[] = [
-    { to: "/novels", label: t.navNovel },
-    { to: "/articles", label: t.navWriting },
-    { to: "/about", label: t.navAbout },
-  ];
 
   return (
     <div className="relative">
@@ -73,9 +64,6 @@ export default function Home({ t, language = "en" }: HomeProps) {
           blur-[120px]"
         />
 
-        {/* Soft light that follows a mouse pointer (hidden on touch / reduced motion) */}
-        <CursorGlow />
-
         {/* Corner Decorations */}
         <div className="absolute left-8 top-8 w-14 h-14 border-l border-t border-brand-gold/20"></div>
         <div className="absolute right-8 top-8 w-14 h-14 border-r border-t border-brand-gold/20"></div>
@@ -84,8 +72,12 @@ export default function Home({ t, language = "en" }: HomeProps) {
 
       </div>
 
+      {/* Own layer: sits above the page background but under the content (z-10) */}
+      <FibreField />
+      <CursorGlow />
+
       <motion.div
-        style={reduce ? undefined : { y: heroY, opacity: heroFade }}
+        style={reduce ? undefined : { y: heroY, opacity: heroFade, willChange: "transform, opacity" }}
         className="relative max-w-2xl mx-auto space-y-8 z-10"
       >
 
@@ -163,10 +155,10 @@ export default function Home({ t, language = "en" }: HomeProps) {
       <ScrollCue language={language} />
     </section>
 
-    <PhraseScene phrases={phrases} links={phraseLinks} language={language} />
     <LatestWork language={language} />
     <NovelShelf t={t} language={language} />
     <ExploreRows t={t} language={language} />
+    <FeedRevealSection />
 
     <section className="max-w-3xl mx-auto px-4 py-28 text-center space-y-10">
       <FadeSection>

@@ -1,8 +1,8 @@
 {
   "framework": "vite",
-  "buildCommand": "vite build",
+  "buildCommand": "npm run generate-feed && vite build",
   "outputDirectory": "dist",
   "rewrites": [
-    { "source": "/((?!sitemap.xml|rss.xml).*)", "destination": "/index.html" }
+    { "source": "/((?!sitemap.xml|rss.xml|feed.xml).*)", "destination": "/index.html" }
   ]
 }

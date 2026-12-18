@@ -1,6 +1,7 @@
 import { hindiPieces } from "../../data/hindi";
 import { articles } from "../../data/articles";
 import { getSlug } from "../share/slugify";
+import { parseDate } from "../latest";
 
 export interface FeedItem {
   title: string;
@@ -20,7 +21,7 @@ export function buildFeedItems(): FeedItem[] {
       title: piece.title,
       path: `/hindi/${section}/${piece.slug}`,
       description: piece.description,
-      pubDate: piece.datePublished,
+      pubDate: parseDate(piece.datePublished)?.toISOString() ?? piece.datePublished,
       kind: piece.category,
     });
   }
@@ -31,7 +32,7 @@ export function buildFeedItems(): FeedItem[] {
       title: article.titleHi,
       path: `/articles/${getSlug({ id: article.id, title: article.title })}`,
       description: `${article.descriptionHi ?? ""} — अंग्रेज़ी मूल: ${article.link}`,
-      pubDate: article.date,
+      pubDate: parseDate(article.date)?.toISOString() ?? article.date,
       kind: "article",
     });
   }

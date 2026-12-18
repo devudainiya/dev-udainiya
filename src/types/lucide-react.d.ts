@@ -27,6 +27,9 @@ declare module 'lucide-react' {
   export const Quote: any;
   export const Download: any;
   export const Share2: any;
+  export const Rss: any;
+  export const ScrollText: any;
+  export const ArrowRight: any;
   const AnyIcon: any;
   export default AnyIcon;
 }

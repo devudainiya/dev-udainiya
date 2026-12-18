@@ -40,7 +40,7 @@ export default function NovelShelf({ t, language }: NovelShelfProps) {
 
       <div ref={ref} className="grid grid-cols-1 gap-16 md:grid-cols-2 md:gap-10">
         {/* Beyond the Line */}
-        <motion.div style={{ y: reduce ? 0 : driftA }}>
+        <motion.div style={{ y: reduce ? 0 : driftA, willChange: "transform" }}>
           <Link to="/novels" className="group flex flex-col items-center gap-6 text-center sm:flex-row sm:text-left">
             <div className={`${frame} transition-transform duration-700 group-hover:-translate-y-2 group-hover:-rotate-1`}>
               <div className="absolute inset-2 border border-brand-gold/20" />
@@ -63,7 +63,7 @@ export default function NovelShelf({ t, language }: NovelShelfProps) {
         </motion.div>
 
         {/* अपरिभाषित */}
-        <motion.div style={{ y: reduce ? 0 : driftB }}>
+        <motion.div style={{ y: reduce ? 0 : driftB, willChange: "transform" }}>
           <Link to="/novels" className="group flex flex-col items-center gap-6 text-center sm:flex-row sm:text-left">
             <div className={`${frame} transition-transform duration-700 group-hover:-translate-y-2 group-hover:rotate-1`}>
               <div className="absolute inset-2 border border-brand-gold/20" />

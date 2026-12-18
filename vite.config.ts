@@ -13,7 +13,7 @@ export default defineConfig(() => {
   registerType: "autoUpdate",
   workbox: {
     // Navigations to these must reach the server, not the SPA fallback.
-    navigateFallbackDenylist: [/^\/rss\.xml$/, /^\/sitemap\.xml$/, /^\/api\//],
+    navigateFallbackDenylist: [/^\/rss\.xml$/, /^\/feed\.xml$/, /^\/sitemap\.xml$/, /^\/api\//],
   },
   includeAssets: ["favicon-32.png", "apple-touch-icon.png"],
   manifest: {

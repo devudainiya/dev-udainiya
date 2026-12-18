@@ -1,18 +1,38 @@
 import { Routes, Route } from "react-router-dom";
 import type { Location } from "react-router-dom";
+import { lazy, Suspense, useEffect } from "react";
 import Home from "./pages/Home";
-import About from "./pages/About";
-import EnglishWriting from "./pages/EnglishWriting";
-import HindiWriting from "./pages/HindiWriting";
-import HindiStories from "./pages/HindiStories";
-import HindiPoetry from "./pages/HindiPoetry";
-import Novel from "./pages/Novel";
-import Contact from "./pages/Contact";
 import NotFound from "./pages/NotFound";
-import VimalLanding from "./pages/vimal/VimalLanding";
-import VimalProfile from "./pages/vimal/VimalProfile";
-import VimalCollection from "./pages/vimal/VimalCollection";
-import ArticleReader from "./pages/ArticleReader";
+
+// Every page except Home loads on demand, so the first visit downloads far
+// less code. They are fetched quietly while the browser is idle (below), so
+// clicking around still feels instant.
+const pageLoaders = {
+  about: () => import("./pages/About"),
+  writing: () => import("./pages/EnglishWriting"),
+  article: () => import("./pages/ArticleReader"),
+  hindi: () => import("./pages/HindiWriting"),
+  stories: () => import("./pages/HindiStories"),
+  poetry: () => import("./pages/HindiPoetry"),
+  novel: () => import("./pages/Novel"),
+  contact: () => import("./pages/Contact"),
+  vimalLanding: () => import("./pages/vimal/VimalLanding"),
+  vimalProfile: () => import("./pages/vimal/VimalProfile"),
+  vimalCollection: () => import("./pages/vimal/VimalCollection"),
+};
+
+const About = lazy(pageLoaders.about);
+const EnglishWriting = lazy(pageLoaders.writing);
+const ArticleReader = lazy(pageLoaders.article);
+const HindiWriting = lazy(pageLoaders.hindi);
+const HindiStories = lazy(pageLoaders.stories);
+const HindiPoetry = lazy(pageLoaders.poetry);
+const Novel = lazy(pageLoaders.novel);
+const Contact = lazy(pageLoaders.contact);
+const VimalLanding = lazy(pageLoaders.vimalLanding);
+const VimalProfile = lazy(pageLoaders.vimalProfile);
+const VimalCollection = lazy(pageLoaders.vimalCollection);
+
 import { TranslationSchema } from "./data/translations";
 
 interface AppRoutesProps {
@@ -23,7 +43,21 @@ interface AppRoutesProps {
   location: Location;
 }
 export default function AppRoutes({ t, language, setLanguage, location }: AppRoutesProps) {
+  // Fetch the other pages in the background once the browser has nothing better to do.
+  useEffect(() => {
+    const warm = () => Object.values(pageLoaders).forEach((load) => void load());
+    const idle = (window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number })
+      .requestIdleCallback;
+    if (typeof idle === "function") {
+      const id = idle.call(window, warm, { timeout: 4000 });
+      return () => window.cancelIdleCallback?.(id);
+    }
+    const id = window.setTimeout(warm, 2500);
+    return () => window.clearTimeout(id);
+  }, []);
+
   return (
+    <Suspense fallback={<div className="min-h-[60vh]" aria-hidden="true" />}>
     <Routes location={location}>
       <Route path="/" element={<Home t={t} language={language} />} />
 
@@ -70,5 +104,6 @@ export default function AppRoutes({ t, language, setLanguage, location }: AppRou
           the routes above renders NotFound instead of a blank page. */}
       <Route path="*" element={<NotFound />} />
         </Routes>
+    </Suspense>
   );
 }

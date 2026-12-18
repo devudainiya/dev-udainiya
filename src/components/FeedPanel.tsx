@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { motion, useReducedMotion } from "framer-motion";
-import { X, Copy, Check, Rss, BookOpen, Feather, ScrollText,   } from "lucide-react";
+import { X, Copy, Check, Rss, BookOpen, Feather, ScrollText, ArrowRight } from "lucide-react";
 import { buildFeedItems, FeedItem } from "../lib/feed/buildFeedItems";
+import { parseDate } from "../lib/latest";
 
 interface FeedPanelProps {
   feedUrl: string;
@@ -117,7 +118,7 @@ export default function FeedPanel({ feedUrl, onClose }: FeedPanelProps) {
                     <span className="flex-1 min-w-0">
                       <span className="block truncate text-sm font-medium">{item.title}</span>
                       <span className="block text-[10px] font-mono uppercase tracking-wide opacity-60">
-                        {new Date(item.pubDate).toLocaleDateString("hi-IN", { day: "numeric", month: "short" })}
+                        {parseDate(item.pubDate)?.toLocaleDateString("hi-IN", { day: "numeric", month: "short" }) ?? ""}
                       </span>
                     </span>
                     <ArrowRight size={14} className="mt-1 flex-shrink-0 opacity-0 transition-opacity group-hover:opacity-60" />
