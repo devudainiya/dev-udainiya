@@ -1,6 +1,5 @@
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
-import path from 'path';
 import {defineConfig} from 'vite';
 import { VitePWA } from "vite-plugin-pwa";
 export default defineConfig(() => {
@@ -34,18 +33,20 @@ export default defineConfig(() => {
 })],
     resolve: {
       alias: {
-        '@': path.resolve(__dirname, '.'),
+    '@': import.meta.dirname,
       },
     },
     build: {
       rollupOptions: {
         output: {
-          manualChunks: {
-            react: ['react', 'react-dom', 'react-router-dom'],
-            motion: ['framer-motion', 'motion'],
-            icons: ['lucide-react', 'react-icons'],
-            supabase: ['@supabase/supabase-js'],
-          },
+      codeSplitting: {
+        groups: [
+          { name: 'react', test: /node_modules[\\/](react|react-dom|react-router-dom)[\\/]/ },
+          { name: 'motion', test: /node_modules[\\/](framer-motion|motion)[\\/]/ },
+          { name: 'icons', test: /node_modules[\\/](lucide-react|react-icons)[\\/]/ },
+          { name: 'supabase', test: /node_modules[\\/]@supabase[\\/]supabase-js[\\/]/ },
+        ],
+      },
         },
       },
     },

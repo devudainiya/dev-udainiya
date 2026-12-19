@@ -13,7 +13,6 @@
     "skipLibCheck": true,
     "moduleResolution": "bundler",
     "ignoreDeprecations": "5.0",
-    "baseUrl": ".",
     "isolatedModules": true,
     "moduleDetection": "force",
     "allowJs": true,
@@ -22,7 +21,7 @@
       "@/*": [
         "./*"
       ],
-      "lucide-react": ["src/types/lucide-react"]
+      "lucide-react": ["./src/types/lucide-react"]
     },
     "allowImportingTsExtensions": true,
     "noEmit": true

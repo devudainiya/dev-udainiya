@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type ChangeEvent } from "react";
 import { Mail, Copy, Check, Loader2, CheckCircle, AlertCircle, Send } from "lucide-react";
 import { TranslationSchema } from "../data/translations";
 import { supabase, supabaseConfigError } from "../lib/supabase";
@@ -180,7 +180,7 @@ export default function Contact({ t }: ContactProps) {
               type="text"
               placeholder="Your name"
               value={name}
-              onChange={(e) => setName(e.target.value)}
+              onChange={(e: ChangeEvent<HTMLInputElement>) => setName(e.target.value)}
               disabled={status === "loading"}
               className="w-full bg-brand-bg border border-brand-gold/40 focus:border-brand-gold text-brand-text rounded px-4 py-3 text-sm outline-none focus:ring-1 focus:ring-brand-gold transition-all font-sans"
               required
@@ -189,7 +189,7 @@ export default function Contact({ t }: ContactProps) {
               type="email"
               placeholder="Your email"
               value={email}
-              onChange={(e) => setEmail(e.target.value)}
+              onChange={(e: ChangeEvent<HTMLInputElement>) => setEmail(e.target.value)}
               disabled={status === "loading"}
               className="w-full bg-brand-bg border border-brand-gold/40 focus:border-brand-gold text-brand-text rounded px-4 py-3 text-sm outline-none focus:ring-1 focus:ring-brand-gold transition-all font-sans"
               required
@@ -197,7 +197,7 @@ export default function Contact({ t }: ContactProps) {
             <textarea
               placeholder="Your message"
               value={message}
-              onChange={(e) => setMessage(e.target.value)}
+              onChange={(e: ChangeEvent<HTMLTextAreaElement>) => setMessage(e.target.value)}
               disabled={status === "loading"}
               rows={4}
               className="w-full bg-brand-bg border border-brand-gold/40 focus:border-brand-gold text-brand-text rounded px-4 py-3 text-sm outline-none focus:ring-1 focus:ring-brand-gold transition-all font-sans resize-none"

@@ -103,7 +103,7 @@ async function startServer() {
     // Same SEO/OG/JSON-LD injection as dev, reading the already-built
     // HTML shell. Runs after static assets so real files (JS/CSS/images)
     // are served as-is and never pass through here.
-    app.get("*", (req, res, next) => {
+    app.get("/{*path}", (req, res, next) => {
       if (isAssetOrApiRequest(req.path)) return next();
       try {
         const templatePath = path.join(distPath, "index.html");

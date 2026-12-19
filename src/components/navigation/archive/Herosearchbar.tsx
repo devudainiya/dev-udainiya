@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, type ChangeEvent } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { findHighlightRange, getSearchableItemCount, searchArchive, SearchResult } from "../../../lib/search";
 
@@ -204,7 +204,7 @@ export const HeroSearchBar: React.FC<HeroSearchBarProps> = ({
             ref={inputRef}
             type="text"
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
+            onChange={(e: ChangeEvent<HTMLInputElement>) => setQuery(e.target.value)}
             onKeyDown={handleKeyDown}
             onFocus={() => setIsFocused(true)}
             onBlur={() => setIsFocused(false)}

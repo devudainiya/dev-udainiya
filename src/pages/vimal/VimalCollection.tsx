@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type MouseEvent } from "react";
 import { useParams } from "react-router-dom";
 import { TranslationSchema } from "../../data/translations";
 import { vimal } from "../../data/vimal";
@@ -152,7 +152,7 @@ group-hover:tracking-wide
 <div className="mt-8 border-t border-brand-gold/10"></div>
 
 <button
-    onClick={(e) => {
+    onClick={(e: MouseEvent<HTMLButtonElement>) => {
       // Prefer the whole card's rect (the visual origin per spec); fall
       // back to the button itself if the card wrapper isn't found for
       // some reason, so this never throws.
