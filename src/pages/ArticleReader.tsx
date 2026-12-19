@@ -5,6 +5,7 @@ import { TranslationSchema } from "../data/translations";
 import { getSlug } from "../lib/share/slugify";
 import { findShareableWork } from "../data/shareRegistry";
 import ShareButton from "../components/share/ShareButton";
+import ReaderEngagement from "../components/engagement/ReaderEngagement";
 
 interface ArticleReaderProps {
   t: TranslationSchema;
@@ -117,6 +118,11 @@ export default function ArticleReader({ language }: ArticleReaderProps) {
             Read the Full Essay on Substack
           </a>
         </div>
+        {shareWork ? (
+          <div className="max-w-2xl mx-auto px-4 pb-20">
+            <ReaderEngagement work={shareWork} />
+          </div>
+        ) : null}
       </div>
     );
   }
@@ -166,6 +172,11 @@ export default function ArticleReader({ language }: ArticleReaderProps) {
           ) : null}
         </div>
       </article>
+        {shareWork ? (
+          <div className="max-w-2xl mx-auto px-4 pb-20">
+            <ReaderEngagement work={shareWork} />
+          </div>
+        ) : null}
     </div>
   );
 }

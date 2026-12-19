@@ -8,6 +8,7 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useLocation } from "react-router-dom";
 import { usePageMeta } from "./hooks/usePageMeta";
 import ScrollProgress from "./components/ScrollProgress";
+import { AuthProvider } from "./lib/auth/AuthContext";
 import { DURATION, EASE } from "./lib/motion";
 
 // The loader plays once per browser session, not on every page load.
@@ -59,6 +60,7 @@ export default function App() {
     // plain `if (loading) return <Loader />` with no AnimatePresence
     // ancestor, so that exit animation was declared but never ran — the
     // loader just hard-cut instead of fading out.
+    <AuthProvider language={language}>
     <AnimatePresence mode="wait">
       {loading ? (
         <Loader key="loader" />
@@ -101,7 +103,7 @@ export default function App() {
             t={t}
           />
 
-          <main id="main-content" className="flex-grow pt-24 pb-12 overflow-x-clip">
+          <main id="main-content" className="flex-grow pt-24 pb-12 overflow-x-hidden">
             {/* The ONE page transition. `location` is passed down as a prop so
                 the outgoing page keeps showing itself while it fades out
                 (reading the live location inside would swap it mid-exit). */}
@@ -140,5 +142,6 @@ export default function App() {
         </motion.div>
       )}
     </AnimatePresence>
+    </AuthProvider>
   );
 }

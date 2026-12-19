@@ -1,3 +1,4 @@
+import AccountButton from "./account/AccountButton";
 import { useRef, useState } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { motion, LayoutGroup, AnimatePresence } from "framer-motion";
@@ -345,6 +346,8 @@ onMouseLeave={() => {
             <Globe className="w-3.5 h-3.5" />
             <span>{currentLanguage === "en" ? "HI" : "EN"}</span>
           </button>
+
+          <AccountButton />
         </div>
 
         {/* Mobile Navigation controls */}
@@ -357,6 +360,8 @@ onMouseLeave={() => {
             <Globe className="w-3 h-3" />
             <span>{currentLanguage === "en" ? "HI" : "EN"}</span>
           </button>
+
+          <AccountButton />
 
           {/* Seal Toggle — see MobileSealToggle above for what this does
               and why. Same setMobileMenuOpen state and toggle logic as
