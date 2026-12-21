@@ -17,6 +17,7 @@ const pageLoaders = {
   novel: () => import("./pages/Novel"),
   contact: () => import("./pages/Contact"),
   account: () => import("./pages/Account"),
+  authConfirm: () => import("./pages/AuthConfirm"),
   vimalLanding: () => import("./pages/vimal/VimalLanding"),
   vimalProfile: () => import("./pages/vimal/VimalProfile"),
   vimalCollection: () => import("./pages/vimal/VimalCollection"),
@@ -31,6 +32,7 @@ const HindiPoetry = lazy(pageLoaders.poetry);
 const Novel = lazy(pageLoaders.novel);
 const Contact = lazy(pageLoaders.contact);
 const Account = lazy(pageLoaders.account);
+const AuthConfirm = lazy(pageLoaders.authConfirm);
 const VimalLanding = lazy(pageLoaders.vimalLanding);
 const VimalProfile = lazy(pageLoaders.vimalProfile);
 const VimalCollection = lazy(pageLoaders.vimalCollection);
@@ -102,6 +104,7 @@ export default function AppRoutes({ t, language, setLanguage, location }: AppRou
 
       <Route path="/contact" element={<Contact t={t} />} />
           <Route path="/account" element={<Account />} />
+          <Route path="/auth/confirm" element={<AuthConfirm />} />
 
       {/* Catch-all — must stay last. Any path that doesn't match one of
           the routes above renders NotFound instead of a blank page. */}

@@ -101,4 +101,22 @@ export const accountCopy = {
   recoveryTitle: b("Choose a new password", "नया पासवर्ड चुनें"),
   signedInAs: b("Signed in as", "इस रूप में साइन इन:"),
   loadMore: b("Show more", "और दिखाएँ"),
+
+  // email-link confirmation page
+  confirming: b("Confirming…", "पुष्टि हो रही है…"),
+  confirmedTitle: b("You're all set", "आपका काम हो गया"),
+  confirmedBody: b("Your email is confirmed. Taking you to your account…", "आपका ईमेल पुष्ट हो गया। आपको आपके खाते पर ले जा रहे हैं…"),
+  linkInvalidTitle: b("This link didn't work", "यह लिंक काम नहीं किया"),
+  linkInvalidBody: b(
+    "It may have expired or already been used. Request a new one and try again.",
+    "शायद इसकी समय-सीमा खत्म हो गई या यह पहले इस्तेमाल हो चुका है। नया लिंक मँगाकर फिर कोशिश करें।"
+  ),
+  requestNewLink: b("Request a new link", "नया लिंक मँगाएँ"),
+
+  // devices
+  signOutEverywhere: b("Sign out of all devices", "सभी डिवाइस से साइन आउट"),
+  signOutEverywhereHint: b(
+    "Use this if you signed in on a shared or lost device.",
+    "अगर आपने किसी साझा या खोए हुए डिवाइस पर साइन इन किया हो तो इसे इस्तेमाल करें।"
+  ),
 };

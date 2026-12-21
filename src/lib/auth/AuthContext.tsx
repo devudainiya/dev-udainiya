@@ -40,7 +40,10 @@ interface AuthState {
   closeAuth: () => void;
   signUp: (email: string, password: string, name: string) => Promise<AuthResult>;
   signIn: (email: string, password: string) => Promise<AuthResult>;
-  signOut: () => Promise<void>;
+  /** Signs out THIS device only. Pass true to sign out every device. */
+  signOut: (everywhere?: boolean) => Promise<void>;
+  /** Called by the email-link page after a password-reset link is verified. */
+  startRecovery: () => void;
   requestPasswordReset: (email: string) => Promise<AuthResult>;
   updatePassword: (password: string) => Promise<AuthResult>;
   updateDisplayName: (name: string) => Promise<AuthResult>;
@@ -165,11 +168,14 @@ export function AuthProvider({ language, children }: { language: Lang; children:
     [language]
   );
 
-  const signOut = useCallback(async () => {
-    await authClient.auth.signOut();
+  const signOut = useCallback(async (everywhere = false) => {
+    // "local" ends only this browser's session; "global" ends it on every device.
+    await authClient.auth.signOut({ scope: everywhere ? "global" : "local" });
     setUser(null);
     setRecovery(false);
   }, []);
+
+  const startRecovery = useCallback(() => setRecovery(true), []);
 
   const requestPasswordReset = useCallback<AuthState["requestPasswordReset"]>(
     async (email) => {
@@ -234,12 +240,13 @@ export function AuthProvider({ language, children }: { language: Lang; children:
       signUp,
       signIn,
       signOut,
+      startRecovery,
       requestPasswordReset,
       updatePassword,
       updateDisplayName,
       deleteAccount,
     }),
-    [language, loading, user, displayName, isAdmin, recovery, authOpen, authMode, authNote, openAuth, closeAuth, signUp, signIn, signOut, requestPasswordReset, updatePassword, updateDisplayName, deleteAccount]
+    [language, loading, user, displayName, isAdmin, recovery, authOpen, authMode, authNote, openAuth, closeAuth, signUp, signIn, signOut, startRecovery, requestPasswordReset, updatePassword, updateDisplayName, deleteAccount]
   );
 
   return (

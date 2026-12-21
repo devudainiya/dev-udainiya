@@ -189,6 +189,13 @@ function ProfileTab() {
         </button>
       </div>
 
+      <div className="max-w-md space-y-2">
+        <button type="button" className={ghost} onClick={() => void signOut(true)}>
+          {t.signOutEverywhere[language]}
+        </button>
+        <p className="text-xs text-brand-text-muted">{t.signOutEverywhereHint[language]}</p>
+      </div>
+
       <div className="max-w-md space-y-3 rounded border border-red-600/30 p-5">
         <h3 className="font-serif text-lg text-red-600">{t.dangerTitle[language]}</h3>
         <p className="text-sm text-brand-text-secondary">{t.dangerBody[language]}</p>
