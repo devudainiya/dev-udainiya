@@ -13,6 +13,7 @@ export default function AccountButton() {
       <button
         type="button"
         onClick={() => openAuth("signin")}
+        aria-label={accountCopy.signIn[language]}
         className="flex items-center gap-1.5 rounded border border-brand-gold/30 px-3 py-1.5 font-mono text-xs uppercase tracking-wider text-brand-gold transition-colors duration-500 hover:bg-brand-gold hover:text-brand-on-gold"
       >
         <UserIcon size={14} />

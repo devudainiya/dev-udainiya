@@ -119,4 +119,18 @@ export const accountCopy = {
     "Use this if you signed in on a shared or lost device.",
     "अगर आपने किसी साझा या खोए हुए डिवाइस पर साइन इन किया हो तो इसे इस्तेमाल करें।"
   ),
+
+  // sign-in box (soft UI)
+  join: b("Join", "जुड़ें"),
+  welcomeBack: b("Welcome back", "वापसी पर स्वागत"),
+  signInSub: b("Sign in to your space", "अपनी जगह में साइन इन करें"),
+  createTitle: b("Create account", "खाता बनाएँ"),
+  createSub: b("It only takes a moment", "बस एक पल लगेगा"),
+  youreIn: b("You're in", "आप अंदर हैं"),
+  signedInSecurely: b("Signed in securely", "सुरक्षित रूप से साइन इन हुआ"),
+  resetTitle: b("Reset password", "पासवर्ड रीसेट"),
+  resetSub: b("We'll email you a link", "हम आपको एक लिंक ईमेल करेंगे"),
+  back: b("Back", "वापस"),
+  continueLabel: b("Continue", "आगे बढ़ें"),
+  stepOf: b("Step", "चरण"),
 };

@@ -1,0 +1,105 @@
+/*
+ * Soft-UI ("neumorphic") look for the sign-in box.
+ * Everything is the same colour as the page and shaped only by two shadows
+ * (a light one from the top-left, a dark one to the bottom-right). The shadow
+ * colours are tuned for each of your four themes. The high-contrast theme
+ * swaps soft shadows for crisp outlines, because low-contrast soft UI is hard to read.
+ */
+.neu {
+  /* default theme = dark (matches :root in index.css) */
+  --neu-hi: rgba(255, 255, 255, 0.065);
+  --neu-lo: rgba(0, 0, 0, 0.62);
+  --neu-err: #e5654f;
+}
+[data-theme="light"] .neu {
+  --neu-hi: rgba(255, 255, 255, 1);
+  --neu-lo: rgba(70, 56, 30, 0.17);
+  --neu-err: #c2412d;
+}
+[data-theme="eyeprotection"] .neu {
+  --neu-hi: rgba(255, 255, 255, 0.72);
+  --neu-lo: rgba(96, 66, 18, 0.24);
+  --neu-err: #b23a26;
+}
+
+.neu-scrim {
+  background: color-mix(in srgb, var(--theme-bg) 88%, transparent);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+.neu-card {
+  background: var(--theme-bg);
+  border-radius: 44px;
+  box-shadow: 18px 22px 46px var(--neu-lo), -12px -12px 30px var(--neu-hi);
+}
+.neu-raised {
+  background: var(--theme-bg);
+  box-shadow: 7px 7px 16px var(--neu-lo), -7px -7px 16px var(--neu-hi);
+}
+.neu-raised-sm {
+  background: var(--theme-bg);
+  box-shadow: 4px 4px 9px var(--neu-lo), -4px -4px 9px var(--neu-hi);
+}
+.neu-inset {
+  background: var(--theme-bg);
+  box-shadow: inset 5px 5px 11px var(--neu-lo), inset -5px -5px 11px var(--neu-hi);
+}
+.neu-inset-sm {
+  background: var(--theme-bg);
+  box-shadow: inset 3px 3px 7px var(--neu-lo), inset -3px -3px 7px var(--neu-hi);
+}
+
+/* the round arrow button sinks while pressed */
+.neu-press {
+  transition: box-shadow 0.18s ease, transform 0.18s ease;
+}
+.neu-press:active:not(:disabled) {
+  transform: scale(0.96);
+  box-shadow: inset 4px 4px 9px var(--neu-lo), inset -4px -4px 9px var(--neu-hi);
+}
+
+@keyframes neu-spin {
+  to { transform: rotate(360deg); }
+}
+.neu-spin {
+  animation: neu-spin 0.9s linear infinite;
+}
+@keyframes neu-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(5px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(3px); }
+}
+.neu-shake {
+  animation: neu-shake 0.4s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .neu-spin,
+  .neu-shake {
+    animation: none;
+  }
+  .neu-press,
+  .neu-press:active:not(:disabled) {
+    transition: none;
+    transform: none;
+  }
+}
+
+/* high-contrast theme: crisp outlines instead of soft shadows */
+[data-theme="bw"] .neu-card,
+[data-theme="bw"] .neu-raised,
+[data-theme="bw"] .neu-raised-sm {
+  box-shadow: none;
+  border: 2px solid var(--theme-gold);
+}
+[data-theme="bw"] .neu-inset,
+[data-theme="bw"] .neu-inset-sm {
+  box-shadow: none;
+  border: 2px dashed var(--theme-muted-gold);
+}
+[data-theme="bw"] .neu-scrim {
+  background: rgba(0, 0, 0, 0.88);
+}
