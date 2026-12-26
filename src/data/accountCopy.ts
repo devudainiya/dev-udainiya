@@ -133,4 +133,14 @@ export const accountCopy = {
   back: b("Back", "वापस"),
   continueLabel: b("Continue", "आगे बढ़ें"),
   stepOf: b("Step", "चरण"),
+
+  // consent at sign-up, data download, notices
+  agreePre: b("I am 18 or older and I agree to the", "मैं 18 वर्ष या उससे अधिक का हूँ और मैं सहमत हूँ:"),
+  agreeTerms: b("Terms", "उपयोग की शर्तें"),
+  agreeAnd: b("and", "और"),
+  agreePrivacy: b("Privacy Policy", "गोपनीयता नीति"),
+  errAgree: b("Please confirm you are 18+ and accept the Terms and Privacy Policy.", "कृपया पुष्टि करें कि आप 18+ हैं और शर्तों व गोपनीयता नीति को स्वीकार करते हैं।"),
+  downloadData: b("Download my data", "मेरा डेटा डाउनलोड करें"),
+  downloadDataHint: b("Everything linked to your account, as a file you can keep.", "आपके खाते से जुड़ा सारा डेटा, एक फ़ाइल के रूप में।"),
+  communityNote: b("Be respectful. Comments are public and follow our", "सम्मानजनक रहें। टिप्पणियाँ सार्वजनिक हैं और हमारे इन नियमों का पालन करती हैं:"),
 };

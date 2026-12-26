@@ -155,3 +155,23 @@ export async function setCommentHidden(id: string, hidden: boolean): Promise<voi
   const { error } = await authClient.rpc("set_comment_hidden", { p_comment: id, p_hidden: hidden });
   if (error) throw toError(error);
 }
+
+// ---------- "Download my data" (your right of access) ----------
+export async function exportMyData(userId: string, email: string) {
+  const [profile, likes, saved, history, comments] = await Promise.all([
+    authClient.from("profiles").select("display_name, created_at").eq("id", userId).maybeSingle(),
+    authClient.from("likes").select("content_key, created_at"),
+    authClient.from("bookmarks").select("content_key, created_at"),
+    authClient.from("reading_history").select("content_key, first_read_at, last_read_at, read_count"),
+    authClient.from("comments").select("id, content_key, parent_id, body, created_at, edited_at, is_hidden").eq("user_id", userId),
+  ]);
+  return {
+    exported_at: new Date().toISOString(),
+    note: "Everything linked to your account on devudainiya.com. Your password is never stored in readable form, so it is not included.",
+    account: { email, ...(profile.data ?? {}) },
+    likes: likes.data ?? [],
+    saved_posts: saved.data ?? [],
+    reading_history: history.data ?? [],
+    comments: comments.data ?? [],
+  };
+}

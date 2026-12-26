@@ -1,4 +1,5 @@
 import FadeSection from "../components/Fadesection";
+import { Link } from "react-router-dom";
 import React, { useState, useEffect, useRef, useCallback } from "react";
 import { Mail, Loader2, CheckCircle, AlertCircle, BookOpen, Users } from "lucide-react";
 import { TranslationSchema } from "../data/translations";
@@ -352,6 +353,9 @@ export default function Novel({ t, language = "en" }: NovelProps) {
             )}
           </button>
         </form>
+        <p className="mt-3 text-center font-sans text-xs leading-relaxed text-brand-text-muted">
+          By subscribing you agree to receive updates about my writing by email. Unsubscribe any time by writing to me. See the <Link to="/privacy" className="underline underline-offset-4 hover:text-brand-gold">Privacy Policy</Link>.
+        </p>
 
         {/* Feedback Alerts */}
         {status === "success" && (

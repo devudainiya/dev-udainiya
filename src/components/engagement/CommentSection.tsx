@@ -270,6 +270,14 @@ export default function CommentSection({ contentKey: key, onCount }: CommentSect
         <div className="h-px flex-1 bg-brand-gold/20" />
       </div>
 
+      <p className="text-xs text-brand-text-muted">
+        {t.communityNote[language]}{" "}
+        <a href="/terms" className="underline underline-offset-4 hover:text-brand-gold">
+          {t.agreeTerms[language]}
+        </a>
+        .
+      </p>
+
       {user ? (
         <Composer placeholder={t.writeComment[language]} submitLabel={t.post[language]} onSubmit={(body) => post(body)} />
       ) : (

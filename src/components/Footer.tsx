@@ -9,6 +9,8 @@ import {
 import { FiMail } from "react-icons/fi";
 
 import { TranslationSchema } from "../data/translations";
+import { Link } from "react-router-dom";
+import { openConsentSettings } from "../lib/consent";
 
 interface FooterProps {
   t: TranslationSchema;
@@ -94,6 +96,14 @@ export default function Footer({ t, }: FooterProps) {
     </p>
 
   </div>
+      <nav aria-label="Legal" className="mx-auto mt-6 flex max-w-3xl flex-wrap items-center justify-center gap-x-5 gap-y-2 px-4 font-mono text-[11px] uppercase tracking-wider text-brand-text-muted">
+        <Link to="/privacy" className="hover:text-brand-gold">Privacy</Link>
+        <Link to="/terms" className="hover:text-brand-gold">Terms</Link>
+        <Link to="/cookies" className="hover:text-brand-gold">Cookies</Link>
+        <Link to="/grievance" className="hover:text-brand-gold">Grievance</Link>
+        <Link to="/refunds" className="hover:text-brand-gold">Refunds</Link>
+        <button type="button" onClick={openConsentSettings} className="uppercase tracking-wider hover:text-brand-gold">Cookie settings</button>
+      </nav>
 </footer>
   );
 }

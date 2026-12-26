@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { useState } from "react";
 import { Mail, Copy, Check, Loader2, CheckCircle, AlertCircle, Send } from "lucide-react";
 import { TranslationSchema } from "../data/translations";
@@ -221,6 +222,9 @@ export default function Contact({ t }: ContactProps) {
               )}
             </button>
           </form>
+        <p className="mt-3 text-center font-sans text-xs leading-relaxed text-brand-text-muted">
+          I use your name, email and message only to reply to you. See the <Link to="/privacy" className="underline underline-offset-4 hover:text-brand-gold">Privacy Policy</Link>.
+        </p>
 
           {status === "success" && (
             <div className="flex items-center justify-center gap-2 text-emerald-400 font-sans text-xs md:text-sm bg-emerald-500/5 border border-emerald-500/20 py-2.5 px-4 rounded-md">

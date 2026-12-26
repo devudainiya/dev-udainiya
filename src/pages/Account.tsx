@@ -5,7 +5,7 @@ import ShareAppButton from "../components/account/ShareAppButton";
 import { useAuth } from "../lib/auth/AuthContext";
 import { accountCopy } from "../data/accountCopy";
 import { getAllShareableWorks } from "../data/shareRegistry";
-import { clearHistory, listHistory, listSaved, setSaved } from "../lib/engagement";
+import { clearHistory, exportMyData, listHistory, listSaved, setSaved } from "../lib/engagement";
 import { HINDI_FONT } from "../lib/fonts";
 import type { ShareableWork } from "../lib/share/types";
 
@@ -182,6 +182,27 @@ function ProfileTab() {
         {pwMsg && <p role="status" className="text-sm text-brand-text-secondary">{pwMsg}</p>}
       </form>
 
+      <div className="max-w-md space-y-2">
+        <button
+          type="button"
+          className={ghost}
+          onClick={async () => {
+            if (!user) return;
+            const data = await exportMyData(user.id, user.email ?? "");
+            const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "my-devudainiya-data.json";
+            a.click();
+            URL.revokeObjectURL(url);
+          }}
+        >
+          {t.downloadData[language]}
+        </button>
+        <p className="text-xs text-brand-text-muted">{t.downloadDataHint[language]}</p>
+      </div>
+
       <div className="flex flex-wrap gap-3">
         <ShareAppButton />
         <button type="button" className={ghost} onClick={() => void signOut()}>
@@ -210,6 +231,11 @@ function ProfileTab() {
         </button>
         {delMsg && <p role="alert" className="text-sm text-red-600">{delMsg}</p>}
       </div>
+
+      <p className="text-xs text-brand-text-muted">
+        <a href="/privacy" className="underline underline-offset-4 hover:text-brand-gold">Privacy Policy</a> ·{" "}
+        <a href="/terms" className="underline underline-offset-4 hover:text-brand-gold">Terms of Use</a>
+      </p>
     </div>
   );
 }

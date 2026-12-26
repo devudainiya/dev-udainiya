@@ -15,19 +15,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
     <link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet" />
-    <!-- Google Analytics (GA4). VITE_GA_MEASUREMENT_ID is substituted by
-         Vite at build time from your .env / Vercel env vars. send_page_view
-         is disabled here because this is a client-routed SPA — the default
-         auto pageview only fires once on hard load and would miss every
-         in-app navigation. usePageMeta.ts fires page_view manually instead,
-         once per real route change, with the correct resolved title. -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=%VITE_GA_MEASUREMENT_ID%"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag() { dataLayer.push(arguments); }
-      gtag('js', new Date());
-      gtag('config', '%VITE_GA_MEASUREMENT_ID%', { send_page_view: false });
-    </script>
+    <!-- Google Analytics is NOT loaded here any more. It is loaded from src/lib/consent.ts,
+         and only after a visitor clicks "Accept analytics" in the cookie banner. -->
     <title>Dev Udainiya</title>
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <meta name="apple-mobile-web-app-capable" content="yes" />

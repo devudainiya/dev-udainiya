@@ -9,6 +9,7 @@ import { useLocation } from "react-router-dom";
 import { usePageMeta } from "./hooks/usePageMeta";
 import ScrollProgress from "./components/ScrollProgress";
 import { AuthProvider } from "./lib/auth/AuthContext";
+import ConsentBanner from "./components/legal/ConsentBanner";
 import { DURATION, EASE } from "./lib/motion";
 
 // The loader plays once per browser session, not on every page load.
@@ -80,6 +81,7 @@ export default function App() {
           </a>
 
           <ScrollProgress />
+          <ConsentBanner language={language} />
 
           <>
             {/* Paper Texture */}

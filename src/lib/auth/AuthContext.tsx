@@ -12,6 +12,7 @@ import type { User } from "@supabase/supabase-js";
 import { authClient, authAvailable } from "./client";
 import { accountCopy } from "../../data/accountCopy";
 import { cleanDisplayName, isStrongPassword, isValidEmail } from "./validation";
+import { LEGAL } from "../../data/legal";
 import AuthModal from "../../components/account/AuthModal";
 
 export type AuthMode = "signin" | "signup" | "forgot";
@@ -147,7 +148,10 @@ export function AuthProvider({ language, children }: { language: Lang; children:
       const { data, error } = await authClient.auth.signUp({
         email: cleanEmail,
         password,
-        options: { data: { display_name: cleanName }, emailRedirectTo: redirectTo },
+        options: {
+          data: { display_name: cleanName, accepted_terms_version: LEGAL.version, age_confirmed: true },
+          emailRedirectTo: redirectTo,
+        },
       });
       if (error) return { ok: false, message: friendly(error, language) };
       // With "confirm email" on, no session is returned until the link is opened.

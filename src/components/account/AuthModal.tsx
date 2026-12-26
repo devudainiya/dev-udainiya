@@ -51,6 +51,7 @@ export default function AuthModal() {
   const [error, setError] = useState<string | null>(null);
   const [errorTick, setErrorTick] = useState(0);
   const [outcome, setOutcome] = useState<Outcome>(null);
+  const [agreed, setAgreed] = useState(false);
 
   const dialogRef = useRef<HTMLDivElement>(null);
 
@@ -67,6 +68,7 @@ export default function AuthModal() {
     setOutcome(null);
     setShowPw(false);
     setBusy(false);
+    setAgreed(false);
   }, [authOpen, authMode]);
 
   // Keyboard + focus handling while open.
@@ -136,7 +138,11 @@ export default function AuthModal() {
     const v = values[field];
     if (field === "name") return cleanDisplayName(v) ? null : t.errName[language];
     if (field === "email") return isValidEmail(v) ? null : t.errEmail[language];
-    if (mode === "signup") return isStrongPassword(v, values.email) ? null : t.errPassword[language];
+    if (mode === "signup") {
+      if (!isStrongPassword(v, values.email)) return t.errPassword[language];
+      if (!agreed) return t.errAgree[language];
+      return null;
+    }
     return v ? null : t.errCredentials[language];
   };
 
@@ -397,6 +403,29 @@ export default function AuthModal() {
                         </motion.label>
                       </AnimatePresence>
                     </div>
+
+                    {mode === "signup" && field === "password" && (
+                      <label className="mx-auto mt-2 flex max-w-[300px] cursor-pointer items-start gap-2 text-left text-xs leading-relaxed text-brand-text-muted">
+                        <input
+                          type="checkbox"
+                          checked={agreed}
+                          onChange={(e) => setAgreed(e.target.checked)}
+                          className="mt-0.5 h-4 w-4 shrink-0"
+                          style={{ accentColor: "var(--theme-gold)" }}
+                        />
+                        <span>
+                          {t.agreePre[language]}{" "}
+                          <a href="/terms" target="_blank" rel="noopener" className="text-brand-gold underline underline-offset-2">
+                            {t.agreeTerms[language]}
+                          </a>{" "}
+                          {t.agreeAnd[language]}{" "}
+                          <a href="/privacy" target="_blank" rel="noopener" className="text-brand-gold underline underline-offset-2">
+                            {t.agreePrivacy[language]}
+                          </a>
+                          .
+                        </span>
+                      </label>
+                    )}
 
                     <div className="min-h-[22px] pt-2 text-center">
                       {error ? (
